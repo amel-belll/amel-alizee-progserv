@@ -247,4 +247,8 @@ return [
     'admin_musique_introuvable' => 'Cette musique n\'existe pas.',
     'erreur_artiste_longueur' => 'L\'artiste doit contenir entre 1 et 255 caractères.',
     'erreur_lien_obligatoire' => 'L\'identifiant de la vidéo YouTube est obligatoire.',
+
+    // Traduction des articles
+    'champ_titre_en' => 'Titre en anglais (facultatif)',
+    'champ_contenu_en' => 'Contenu en anglais (facultatif)',
 ];
