@@ -24,6 +24,8 @@ CREATE TABLE article (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titre VARCHAR(255) NOT NULL,
     contenu TEXT NOT NULL,
+    titre_en VARCHAR(255),
+    contenu_en TEXT,
     image_couverture VARCHAR(255),
     date_publication DATETIME NOT NULL,
     id_categorie INT NOT NULL,
