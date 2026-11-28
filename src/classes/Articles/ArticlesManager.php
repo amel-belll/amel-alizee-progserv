@@ -16,7 +16,7 @@ class ArticlesManager {
 
     public function getArticles(): array {
         // Définition de la requête SQL pour récupérer tous les articles avec leur catégorie et leur auteur
-        $sql = "SELECT a.id, a.titre, a.contenu, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
+        $sql = "SELECT a.id, a.titre, a.contenu, a.titre_en, a.contenu_en, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
                 FROM article a
                 JOIN categorie c ON c.id = a.id_categorie
                 JOIN utilisateur u ON u.id = a.id_auteur
@@ -42,7 +42,9 @@ class ArticlesManager {
                 $ligne['image_couverture'],
                 new \DateTime($ligne['date_publication']),
                 $ligne['categorie'],
-                $ligne['auteur']
+                $ligne['auteur'],
+                $ligne['titre_en'],
+                $ligne['contenu_en']
             );
         }
 
@@ -51,7 +53,7 @@ class ArticlesManager {
     }
     public function getArticle(int $id): ?Article {
         // Définition de la requête SQL pour récupérer un article précis avec sa catégorie et son auteur
-        $sql = "SELECT a.id, a.titre, a.contenu, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
+        $sql = "SELECT a.id, a.titre, a.contenu, a.titre_en, a.contenu_en, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
                 FROM article a
                 JOIN categorie c ON c.id = a.id_categorie
                 JOIN utilisateur u ON u.id = a.id_auteur
@@ -82,12 +84,14 @@ class ArticlesManager {
             $ligne['image_couverture'],
             new \DateTime($ligne['date_publication']),
             $ligne['categorie'],
-            $ligne['auteur']
+            $ligne['auteur'],
+            $ligne['titre_en'],
+            $ligne['contenu_en']
         );
     }
     public function getArticlesParCategorie(string $categorie): array {
         // Définition de la requête SQL pour récupérer les articles d'une catégorie
-        $sql = "SELECT a.id, a.titre, a.contenu, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
+        $sql = "SELECT a.id, a.titre, a.contenu, a.titre_en, a.contenu_en, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
                 FROM article a
                 JOIN categorie c ON c.id = a.id_categorie
                 JOIN utilisateur u ON u.id = a.id_auteur
@@ -117,7 +121,9 @@ class ArticlesManager {
                 $ligne['image_couverture'],
                 new \DateTime($ligne['date_publication']),
                 $ligne['categorie'],
-                $ligne['auteur']
+                $ligne['auteur'],
+                $ligne['titre_en'],
+                $ligne['contenu_en']
             );
         }
 
@@ -126,7 +132,7 @@ class ArticlesManager {
     }
     public function getDerniersArticles(int $nombre): array {
         // Définition de la requête SQL pour récupérer les articles les plus récents
-        $sql = "SELECT a.id, a.titre, a.contenu, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
+        $sql = "SELECT a.id, a.titre, a.contenu, a.titre_en, a.contenu_en, a.image_couverture, a.date_publication, c.nom AS categorie, u.pseudo AS auteur
                 FROM article a
                 JOIN categorie c ON c.id = a.id_categorie
                 JOIN utilisateur u ON u.id = a.id_auteur
@@ -156,7 +162,9 @@ class ArticlesManager {
                 $ligne['image_couverture'],
                 new \DateTime($ligne['date_publication']),
                 $ligne['categorie'],
-                $ligne['auteur']
+                $ligne['auteur'],
+                $ligne['titre_en'],
+                $ligne['contenu_en']
             );
         }
 
@@ -227,10 +235,10 @@ class ArticlesManager {
         }
     }
 
-    public function addArticle(string $titre, string $contenu, ?string $image, int $idCategorie, int $idAuteur): void {
+    public function addArticle(string $titre, string $contenu, ?string $image, int $idCategorie, int $idAuteur, ?string $titreEn = null, ?string $contenuEn = null): void {
         // Définition de la requête SQL pour ajouter un article
-        $sql = "INSERT INTO article (titre, contenu, image_couverture, date_publication, id_categorie, id_auteur)
-                VALUES (:titre, :contenu, :image, NOW(), :id_categorie, :id_auteur)";
+        $sql = "INSERT INTO article (titre, contenu, titre_en, contenu_en, image_couverture, date_publication, id_categorie, id_auteur)
+                VALUES (:titre, :contenu, :titre_en, :contenu_en, :image, NOW(), :id_categorie, :id_auteur)";
 
         // Préparation de la requête SQL
         $stmt = $this->database->getPdo()->prepare($sql);
@@ -238,6 +246,8 @@ class ArticlesManager {
         // Lien avec les paramètres
         $stmt->bindValue(':titre', $titre);
         $stmt->bindValue(':contenu', $contenu);
+        $stmt->bindValue(':titre_en', $titreEn);
+        $stmt->bindValue(':contenu_en', $contenuEn);
         $stmt->bindValue(':image', $image);
         $stmt->bindValue(':id_categorie', $idCategorie);
         $stmt->bindValue(':id_auteur', $idAuteur);
@@ -246,10 +256,10 @@ class ArticlesManager {
         $stmt->execute();
     }
 
-    public function updateArticle(int $id, string $titre, string $contenu, ?string $image, int $idCategorie): void {
+    public function updateArticle(int $id, string $titre, string $contenu, ?string $image, int $idCategorie, ?string $titreEn = null, ?string $contenuEn = null): void {
         // Définition de la requête SQL pour modifier un article
         $sql = "UPDATE article
-                SET titre = :titre, contenu = :contenu, image_couverture = :image, id_categorie = :id_categorie
+                SET titre = :titre, contenu = :contenu, titre_en = :titre_en, contenu_en = :contenu_en, image_couverture = :image, id_categorie = :id_categorie
                 WHERE id = :id";
 
         // Préparation de la requête SQL
@@ -258,6 +268,8 @@ class ArticlesManager {
         // Lien avec les paramètres
         $stmt->bindValue(':titre', $titre);
         $stmt->bindValue(':contenu', $contenu);
+        $stmt->bindValue(':titre_en', $titreEn);
+        $stmt->bindValue(':contenu_en', $contenuEn);
         $stmt->bindValue(':image', $image);
         $stmt->bindValue(':id_categorie', $idCategorie);
         $stmt->bindValue(':id', $id);
