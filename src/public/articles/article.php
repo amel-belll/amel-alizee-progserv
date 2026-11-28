@@ -32,7 +32,7 @@ try {
 
 // Titre de l'onglet du navigateur
 if ($article !== null) {
-    $title = $article->getTitre() . ' | Zoomy';
+    $title = $article->getTitreTraduit($langue) . ' | Zoomy';
 } else {
     $title = $textes['article_introuvable'] . ' | Zoomy'; // ← modifié
 }
@@ -49,13 +49,13 @@ if ($article !== null) {
     <main>
         <section class="aero-window article-detail">
             <div class="aero-titlebar">
-                <span class="titre"><?= $article !== null ? htmlspecialchars($article->getTitre()) : htmlspecialchars($textes['article_introuvable']) ?></span><!-- ← modifié -->
+                <span class="titre"><?= $article !== null ? htmlspecialchars($article->getTitreTraduit($langue)) : htmlspecialchars($textes['article_introuvable']) ?></span><!-- ← modifié -->
                 <span class="win-btns" aria-hidden="true"><span class="win-btn">–</span><span class="win-btn">□</span><span class="win-btn close">✕</span></span>
             </div>
 
             <?php if ($article !== null) { ?>
                 <?php if ($article->getImageCouverture() !== null) { ?>
-                    <img src="../images/articles/<?= htmlspecialchars($article->getImageCouverture()) ?>" alt="<?= htmlspecialchars($article->getTitre()) ?>" class="grande-image">
+                    <img src="../images/articles/<?= htmlspecialchars($article->getImageCouverture()) ?>" alt="<?= htmlspecialchars($article->getTitreTraduit($langue)) ?>" class="grande-image">
                 <?php } ?>
 
                 <article>
@@ -67,10 +67,10 @@ if ($article !== null) {
                         · <?= htmlspecialchars($textes['article_par']) ?> <b><?= htmlspecialchars($article->getAuteur()) ?></b><!-- ← modifié -->
                     </p>
 
-                    <h1><?= htmlspecialchars($article->getTitre()) ?></h1>
+                    <h1><?= htmlspecialchars($article->getTitreTraduit($langue)) ?></h1>
 
                     <div class="contenu">
-                        <p><?= nl2br(htmlspecialchars($article->getContenu())) ?></p>
+                        <p><?= nl2br(htmlspecialchars($article->getContenuTraduit($langue))) ?></p>
                     </div>
                 </article>
             <?php } else { ?>

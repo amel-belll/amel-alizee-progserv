@@ -25,6 +25,8 @@ $modeModification = $idArticle > 0;
 // Valeurs du formulaire (vides par défaut)
 $titre = '';
 $contenu = '';
+$titreEn = '';
+$contenuEn = '';
 $image = '';
 $idCategorie = 0;
 
@@ -47,6 +49,8 @@ try {
         } else {
             $titre = $article->getTitre();
             $contenu = $article->getContenu();
+            $titreEn = $article->getTitreEn() ?? '';
+            $contenuEn = $article->getContenuEn() ?? '';
             $image = $article->getImageCouverture() ?? '';
             $idCategorie = $articlesManager->getIdCategorie($idArticle);
         }
@@ -57,6 +61,8 @@ try {
         // Récupération des données du formulaire
         $titre = trim($_POST['titre']);
         $contenu = trim($_POST['contenu']);
+        $titreEn = trim($_POST['titre_en']);
+        $contenuEn = trim($_POST['contenu_en']);
         $image = trim($_POST['image']);
         $idCategorie = (int) $_POST['id_categorie'];
 
@@ -67,14 +73,27 @@ try {
             $imageAEnregistrer = $image;
         }
 
+        // Une traduction vide est enregistrée comme null (pas de traduction)
+        $titreEnAEnregistrer = null;
+
+        if ($titreEn !== '') {
+            $titreEnAEnregistrer = $titreEn;
+        }
+
+        $contenuEnAEnregistrer = null;
+
+        if ($contenuEn !== '') {
+            $contenuEnAEnregistrer = $contenuEn;
+        }
+
         // Validation côté serveur : lance une exception si une donnée est invalide
         $articlesManager->validerArticle($titre, $contenu, $idCategorie);
 
         if ($modeModification) {
-            $articlesManager->updateArticle($idArticle, $titre, $contenu, $imageAEnregistrer, $idCategorie);
+            $articlesManager->updateArticle($idArticle, $titre, $contenu, $imageAEnregistrer, $idCategorie, $titreEnAEnregistrer, $contenuEnAEnregistrer);
             header('Location: articles.php?succes=modifie');
         } else {
-            $articlesManager->addArticle($titre, $contenu, $imageAEnregistrer, $idCategorie, $_SESSION['utilisateur_id']);
+            $articlesManager->addArticle($titre, $contenu, $imageAEnregistrer, $idCategorie, $_SESSION['utilisateur_id'], $titreEnAEnregistrer, $contenuEnAEnregistrer);
             header('Location: articles.php?succes=ajoute');
         }
 
@@ -151,6 +170,12 @@ $title = $titrePage . ' | Zoomy';
 
                         <label for="contenu"><?= htmlspecialchars($textes['champ_contenu']) ?></label>
                         <textarea id="contenu" name="contenu" class="aero-input" rows="10" required minlength="10"><?= htmlspecialchars($contenu) ?></textarea>
+
+                        <label for="titre_en"><?= htmlspecialchars($textes['champ_titre_en']) ?></label>
+                        <input type="text" id="titre_en" name="titre_en" class="aero-input" value="<?= htmlspecialchars($titreEn) ?>" maxlength="255">
+
+                        <label for="contenu_en"><?= htmlspecialchars($textes['champ_contenu_en']) ?></label>
+                        <textarea id="contenu_en" name="contenu_en" class="aero-input" rows="10"><?= htmlspecialchars($contenuEn) ?></textarea>
 
                         <label for="image"><?= htmlspecialchars($textes['champ_image']) ?></label>
                         <input type="text" id="image" name="image" class="aero-input" value="<?= htmlspecialchars($image) ?>">

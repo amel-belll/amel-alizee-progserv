@@ -259,4 +259,8 @@ return [
     'admin_musique_introuvable' => 'This song does not exist.',
     'erreur_artiste_longueur' => 'The artist must be between 1 and 255 characters.',
     'erreur_lien_obligatoire' => 'The YouTube video ID is required.',
+
+    // Article translation
+    'champ_titre_en' => 'Title in English (optional)',
+    'champ_contenu_en' => 'Content in English (optional)',
 ];

@@ -78,7 +78,7 @@ try {
                         <a href="article.php?id=<?= htmlspecialchars($article->getId()) ?>" class="carte">
                             <div class="carte-image">
                                 <?php if ($article->getImageCouverture() !== null) { ?>
-                                    <img src="../images/articles/<?= htmlspecialchars($article->getImageCouverture()) ?>" alt="<?= htmlspecialchars($article->getTitre()) ?>">
+                                    <img src="../images/articles/<?= htmlspecialchars($article->getImageCouverture()) ?>" alt="<?= htmlspecialchars($article->getTitreTraduit($langue)) ?>">
                                 <?php } ?>
                             </div>
                             <div class="carte-corps">
@@ -86,7 +86,7 @@ try {
                                     <span class="chip"><?= htmlspecialchars($article->getCategorie()) ?></span>
                                     <?= htmlspecialchars($article->getDatePublication()->format('d.m.Y')) ?>
                                 </div>
-                                <h3><?= htmlspecialchars($article->getTitre()) ?></h3>
+                                <h3><?= htmlspecialchars($article->getTitreTraduit($langue)) ?></h3>
                             </div>
                         </a>
                     <?php } ?>
