@@ -251,4 +251,33 @@ return [
     // Traduction des articles
     'champ_titre_en' => 'Titre en anglais (facultatif)',
     'champ_contenu_en' => 'Contenu en anglais (facultatif)',
+
+    // Mon espace
+    'onglet_mon_espace' => 'Mon espace | Zoomy',
+    'mon_espace_titre' => 'Mon espace',
+    'mon_espace_en_ligne' => 'En ligne — humeur du moment',
+    'mon_espace_pas_humeur' => "Pas encore d'humeur… modifie ton profil !",
+    'mon_espace_modifier_profil' => 'Modifier mon profil',
+    'mon_espace_a_propos' => 'À propos de moi',
+    'mon_espace_pas_description' => "Tu n'as pas encore écrit de description.",
+    'mon_espace_dernier_resultat' => 'Dernier résultat de quiz',
+    'mon_espace_aucun_resultat' => "Tu n'as pas encore fait de quiz.",
+    'mon_espace_favoris' => 'Favoris récents',
+    'mon_espace_pas_favoris' => 'Pas encore de favoris.',
+    'mon_espace_mes_musiques' => 'Mes musiques',
+    'mon_espace_mes_images' => 'Mes images',
+
+    // Modifier le profil
+    'onglet_profil' => 'Modifier mon profil | Zoomy',
+    'profil_retour' => '← Retour à mon espace',
+    'champ_avatar' => 'Choix du Mii',
+    'champ_humeur' => 'Humeur du moment (facultatif)',
+    'champ_description_profil' => 'Description (facultatif)',
+    'profil_modifie' => 'Ton profil a été modifié.',
+    'profil_supprimer_compte' => 'Supprimer mon compte',
+    'profil_confirmer_suppression' => 'Supprimer ton compte ? Tes favoris et tes résultats seront aussi supprimés. Cette action est définitive.',
+    'erreur_humeur_longueur' => "L'humeur doit contenir au maximum 150 caractères.",
+    'erreur_description_longueur' => 'La description doit contenir au maximum 1000 caractères.',
+    'erreur_avatar_invalide' => 'Choisis un Mii de la liste.',
+    'erreur_suppression_auteur' => 'Ce compte a écrit des articles : il ne peut pas être supprimé.',
 ];

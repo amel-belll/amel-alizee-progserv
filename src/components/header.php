@@ -58,7 +58,7 @@ $lienEn = '?' . http_build_query($parametres);
 
             <?php if (isset($_SESSION['utilisateur_id'])) { ?>
                 <!-- Connecté·e : on affiche le pseudo et la déconnexion -->
-                <span class="chip"><?= htmlspecialchars($_SESSION['pseudo']) ?></span>
+                <a href="<?= htmlspecialchars($racine) ?>membre/mon-espace.php" class="chip"><?= htmlspecialchars($_SESSION['pseudo']) ?></a>
                 <a href="<?= htmlspecialchars($racine) ?>auth/deconnexion.php" class="gel-btn ghost sm"><?= htmlspecialchars($textes['menu_deconnexion']) ?></a>
             <?php } else { ?>
                 <!-- Pas connecté·e : connexion et inscription -->

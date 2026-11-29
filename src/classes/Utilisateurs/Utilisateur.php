@@ -9,14 +9,22 @@ class Utilisateur {
     private string $motDePasse;
     private string $role;
     private bool $estValide;
+    private ?string $humeur;
+    private ?string $description;
+    private ?string $avatar;
 
-    public function __construct(int $id, string $pseudo, string $email, string $motDePasse, string $role, bool $estValide) {
+    // Les 3 derniers paramètres ont une valeur par défaut (null) :
+    // les endroits qui créent un Utilisateur sans eux continuent de fonctionner
+    public function __construct(int $id, string $pseudo, string $email, string $motDePasse, string $role, bool $estValide, ?string $humeur = null, ?string $description = null, ?string $avatar = null) {
         $this->id = $id;
         $this->pseudo = $pseudo;
         $this->email = $email;
         $this->motDePasse = $motDePasse;
         $this->role = $role;
         $this->estValide = $estValide;
+        $this->humeur = $humeur;
+        $this->description = $description;
+        $this->avatar = $avatar;
     }
 
     public function getId(): int {
@@ -41,5 +49,18 @@ class Utilisateur {
 
     public function getEstValide(): bool {
         return $this->estValide;
+    }
+
+    public function getHumeur(): ?string {
+        return $this->humeur;
+    }
+
+    public function getDescription(): ?string {
+        return $this->description;
+    }
+
+    // Le fichier du Mii choisi (le premier Mii par défaut)
+    public function getAvatar(): string {
+        return $this->avatar ?? 'mi-1.png';
     }
 }
