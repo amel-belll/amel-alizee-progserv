@@ -31,7 +31,33 @@ try {
     $musiques = $musiquesManager->getMusiques();
 
     if (!empty($musiques)) {
-        $musiqueUne = $musiques[0];
+        // Position de la musique dans la liste (0 = la plus récente), choisie avec les boutons de l'iPod
+        $position = 0;
+
+        if (isset($_GET['musique'])) {
+            $position = (int) $_GET['musique'];
+        }
+
+        // Si la position n'existe pas dans la liste, on revient à la première
+        if ($position < 0 || $position >= count($musiques)) {
+            $position = 0;
+        }
+
+        $musiqueUne = $musiques[$position];
+
+        // Positions précédente et suivante (on fait le tour : après la dernière, on revient à la première)
+        $precedente = $position - 1;
+        if ($precedente < 0) {
+            $precedente = count($musiques) - 1;
+        }
+
+        $suivante = $position + 1;
+        if ($suivante >= count($musiques)) {
+            $suivante = 0;
+        }
+
+        // Lecture automatique si on a cliqué sur ▶︎II
+        $lecture = isset($_GET['lecture']);
     }
 
     // Quiz à la une : le plus récent, s'il y en a un
@@ -150,14 +176,24 @@ try {
                             <img src="images/baladeur.png" alt="">
                             <iframe
                                 class="ecran-baladeur"
-                                src="https://www.youtube.com/embed/<?= htmlspecialchars($musiqueUne->getLien()) ?>"
+                                src="https://www.youtube.com/embed/<?= htmlspecialchars($musiqueUne->getLien()) ?><?= $lecture ? '?autoplay=1' : '' ?>"
                                 title="<?= htmlspecialchars($musiqueUne->getTitre()) ?>"
+                                allow="autoplay"
                                 allowfullscreen>
                             </iframe>
+
+                            <!-- Les boutons de la molette : des liens invisibles posés sur l'image -->
+                            <a href="musiques/" class="bouton-ipod menu" title="Menu"></a>
+                            <a href="index.php?musique=<?= $precedente ?>" class="bouton-ipod precedent" title="⏮"></a>
+                            <a href="index.php?musique=<?= $suivante ?>" class="bouton-ipod suivant" title="⏭"></a>
+                            <a href="musiques/index.php?id=<?= $musiqueUne->getId() ?>" class="bouton-ipod centre" title="<?= htmlspecialchars($musiqueUne->getTitre()) ?>"></a>
+
+                            <?php if ($lecture) { ?>
+                                <a href="index.php?musique=<?= $position ?>" class="bouton-ipod lecture" title="II"></a>
+                            <?php } else { ?>
+                                <a href="index.php?musique=<?= $position ?>&lecture=1" class="bouton-ipod lecture" title="▶︎"></a>
+                            <?php } ?>
                         </div>
-                        <p><b><?= htmlspecialchars($musiqueUne->getTitre()) ?></b></p>
-                        <p class="texte-doux"><?= htmlspecialchars($musiqueUne->getArtiste()) ?></p>
-                    </div>
                 </section>
             <?php } ?>
         </div>
