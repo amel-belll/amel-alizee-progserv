@@ -292,4 +292,8 @@ return [
     'erreur_description_longueur' => 'The description must be at most 1000 characters long.',
     'erreur_avatar_invalide' => 'Choose a Mii from the list.',
     'erreur_suppression_auteur' => 'This account has written articles: it cannot be deleted.',
+
+    'categorie_Mode' => 'Fashion',
+    'categorie_Voyages' => 'Travel',
+    'categorie_Design' => 'Design',
 ];

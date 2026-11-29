@@ -280,4 +280,8 @@ return [
     'erreur_description_longueur' => 'La description doit contenir au maximum 1000 caractères.',
     'erreur_avatar_invalide' => 'Choisis un Mii de la liste.',
     'erreur_suppression_auteur' => 'Ce compte a écrit des articles : il ne peut pas être supprimé.',
+
+    'categorie_Mode' => 'Mode',
+    'categorie_Voyages' => 'Voyages',
+    'categorie_Design' => 'Design',
 ];

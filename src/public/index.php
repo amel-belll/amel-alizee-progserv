@@ -105,7 +105,7 @@ try {
                                 </div>
                                 <div class="carte-corps">
                                     <div class="carte-infos">
-                                        <span class="chip"><?= htmlspecialchars($article->getCategorie()) ?></span>
+                                        <span class="chip"><?= htmlspecialchars($textes['categorie_' . $article->getCategorie()]) ?></span>
                                         <?= htmlspecialchars($article->getDatePublication()->format('d.m.Y')) ?>
                                     </div>
                                     <h3><?= htmlspecialchars($article->getTitreTraduit($langue)) ?></h3>
