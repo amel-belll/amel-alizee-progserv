@@ -27,7 +27,9 @@ if (isset($_GET['id'])) {
 $modeModification = $idQuestion > 0;
 
 $texte = '';
+$texteEn = '';
 $reponses = []; // [id de l'aesthetic => texte de la réponse]
+$reponsesEn = []; // [id de l'aesthetic => texte anglais de la réponse]
 $aesthetics = [];
 
 $erreurs = [];
@@ -52,9 +54,11 @@ try {
             $introuvable = true;
         } else {
             $texte = $question->getTexte();
+            $texteEn = $question->getTexteEn() ?? '';
 
             foreach ($question->getReponses() as $reponse) {
                 $reponses[$reponse->getIdAesthetic()] = $reponse->getTexte();
+                $reponsesEn[$reponse->getIdAesthetic()] = $reponse->getTexteEn() ?? '';
             }
         }
     }
@@ -62,7 +66,9 @@ try {
     // Le formulaire a été envoyé
     if (!$introuvable && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $texte = trim($_POST['texte']);
+        $texteEn = trim($_POST['texte_en']);
         $reponses = [];
+        $reponsesEn = [];
 
         // On ne garde que les réponses des aesthetics de ce quiz
         foreach ($aesthetics as $aesthetic) {
@@ -71,16 +77,27 @@ try {
             if (isset($_POST['reponses'][$idAesthetic])) {
                 $reponses[$idAesthetic] = $_POST['reponses'][$idAesthetic];
             }
+
+            if (isset($_POST['reponses_en'][$idAesthetic])) {
+                $reponsesEn[$idAesthetic] = $_POST['reponses_en'][$idAesthetic];
+            }
+        }
+
+        // Un texte anglais vide est enregistré comme null
+        $texteEnAEnregistrer = null;
+
+        if ($texteEn !== '') {
+            $texteEnAEnregistrer = $texteEn;
         }
 
         // Validation côté serveur
         $quizManager->validerQuestion($texte, $reponses);
 
         if ($modeModification) {
-            $quizManager->updateQuestion($idQuestion, $idQuiz, $texte, $reponses);
+            $quizManager->updateQuestion($idQuestion, $idQuiz, $texte, $reponses, $texteEnAEnregistrer, $reponsesEn);
             header('Location: questions.php?quiz=' . $idQuiz . '&succes=modifie');
         } else {
-            $quizManager->addQuestion($idQuiz, $texte, $reponses);
+            $quizManager->addQuestion($idQuiz, $texte, $reponses, $texteEnAEnregistrer, $reponsesEn);
             header('Location: questions.php?quiz=' . $idQuiz . '&succes=ajoute');
         }
 
@@ -151,6 +168,9 @@ if ($modeModification) {
                         <label for="texte"><?= htmlspecialchars($textes['champ_question']) ?></label>
                         <input type="text" id="texte" name="texte" class="aero-input" value="<?= htmlspecialchars($texte) ?>" required minlength="3" maxlength="255">
 
+                        <label for="texte_en"><?= htmlspecialchars($textes['champ_question_en']) ?></label>
+                        <input type="text" id="texte_en" name="texte_en" class="aero-input" value="<?= htmlspecialchars($texteEn) ?>" maxlength="255">
+
                         <p class="texte-doux petit"><?= htmlspecialchars($textes['admin_reponses_aide']) ?></p>
 
                         <!-- Une réponse par aesthetic du quiz -->
@@ -165,6 +185,22 @@ if ($modeModification) {
                                 class="aero-input"
                                 maxlength="255"
                                 value="<?= htmlspecialchars($reponses[$aesthetic->getId()] ?? '') ?>">
+                        <?php } ?>
+
+                        <p class="texte-doux petit"><?= htmlspecialchars($textes['admin_reponses_en_aide']) ?></p>
+
+                        <!-- La même chose en anglais (facultatif) -->
+                        <?php foreach ($aesthetics as $aesthetic) { ?>
+                            <label for="reponse-en-<?= htmlspecialchars($aesthetic->getId()) ?>">
+                                <?= htmlspecialchars($textes['admin_reponse_en_pour']) ?> <span class="chip"><?= htmlspecialchars($aesthetic->getNom()) ?></span>
+                            </label>
+                            <input
+                                type="text"
+                                id="reponse-en-<?= htmlspecialchars($aesthetic->getId()) ?>"
+                                name="reponses_en[<?= htmlspecialchars($aesthetic->getId()) ?>]"
+                                class="aero-input"
+                                maxlength="255"
+                                value="<?= htmlspecialchars($reponsesEn[$aesthetic->getId()] ?? '') ?>">
                         <?php } ?>
 
                         <div class="quiz-actions">

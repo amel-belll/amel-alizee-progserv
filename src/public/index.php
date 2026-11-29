@@ -124,10 +124,10 @@ try {
                     </div>
 
                     <div class="fenetre-corps">
-                        <h3><?= htmlspecialchars($quizUne->getTitre()) ?></h3>
+                        <h3><?= htmlspecialchars($quizUne->getTitreTraduit($langue)) ?></h3>
 
-                        <?php if ($quizUne->getDescription() !== null) { ?>
-                            <p class="texte-doux"><?= htmlspecialchars($quizUne->getDescription()) ?></p>
+                        <?php if ($quizUne->getDescriptionTraduite($langue) !== null) { ?>
+                            <p class="texte-doux"><?= htmlspecialchars($quizUne->getDescriptionTraduite($langue)) ?></p>
                         <?php } ?>
 
                         <a href="quiz/jouer.php?id=<?= htmlspecialchars($quizUne->getId()) ?>&recommencer=1" class="gel-btn green sm"><?= htmlspecialchars($textes['accueil_faire_quiz']) ?></a>

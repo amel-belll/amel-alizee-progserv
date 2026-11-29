@@ -38,7 +38,9 @@ CREATE TABLE quiz (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titre VARCHAR(255) NOT NULL,
     description TEXT,
-    image VARCHAR(255)
+    image VARCHAR(255),
+    titre_en VARCHAR(255),
+    description_en TEXT
 );
 
 CREATE TABLE aesthetic (
@@ -47,6 +49,8 @@ CREATE TABLE aesthetic (
     description TEXT,
     image VARCHAR(255),
     id_quiz INT NOT NULL,
+    nom_en VARCHAR(100),
+    description_en TEXT,
     FOREIGN KEY (id_quiz) REFERENCES quiz (id)
 );
 
@@ -55,6 +59,7 @@ CREATE TABLE question (
     texte VARCHAR(255) NOT NULL,
     ordre INT NOT NULL,
     id_quiz INT NOT NULL,
+    texte_en VARCHAR(255),
     FOREIGN KEY (id_quiz) REFERENCES quiz (id)
 );
 
@@ -63,6 +68,7 @@ CREATE TABLE reponse (
     texte VARCHAR(255) NOT NULL,
     id_question INT NOT NULL,
     id_aesthetic INT NOT NULL,
+    texte_en VARCHAR(255),
     FOREIGN KEY (id_question) REFERENCES question (id),
     FOREIGN KEY (id_aesthetic) REFERENCES aesthetic (id)
 );

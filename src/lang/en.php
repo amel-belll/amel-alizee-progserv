@@ -266,6 +266,13 @@ return [
     'champ_titre_en' => 'Title in English (optional)',
     'champ_contenu_en' => 'Content in English (optional)',
 
+    // Quiz translation
+    'champ_description_en' => 'Description in English (optional)',
+    'champ_nom_en' => 'Name in English (optional)',
+    'champ_question_en' => 'Question in English (optional)',
+    'admin_reponses_en_aide' => 'Answers in English (optional). Leave empty to show the answer in French.',
+    'admin_reponse_en_pour' => 'Answer in English for',
+
     // My space
     'onglet_mon_espace' => 'My space | Zoomy',
     'mon_espace_titre' => 'My space',

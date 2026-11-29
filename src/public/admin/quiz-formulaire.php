@@ -26,6 +26,8 @@ $modeModification = $idQuiz > 0;
 $titre = '';
 $description = '';
 $image = '';
+$titreEn = '';
+$descriptionEn = '';
 
 $erreurs = [];
 $quizIntrouvable = false;
@@ -43,6 +45,8 @@ try {
             $titre = $quiz->getTitre();
             $description = $quiz->getDescription() ?? '';
             $image = $quiz->getImage() ?? '';
+            $titreEn = $quiz->getTitreEn() ?? '';
+            $descriptionEn = $quiz->getDescriptionEn() ?? '';
         }
     }
 
@@ -51,10 +55,14 @@ try {
         $titre = trim($_POST['titre']);
         $description = trim($_POST['description']);
         $image = trim($_POST['image']);
+        $titreEn = trim($_POST['titre_en']);
+        $descriptionEn = trim($_POST['description_en']);
 
         // Un champ facultatif vide est enregistré comme null
         $descriptionAEnregistrer = null;
         $imageAEnregistrer = null;
+        $titreEnAEnregistrer = null;
+        $descriptionEnAEnregistrer = null;
 
         if ($description !== '') {
             $descriptionAEnregistrer = $description;
@@ -64,14 +72,22 @@ try {
             $imageAEnregistrer = $image;
         }
 
+        if ($titreEn !== '') {
+            $titreEnAEnregistrer = $titreEn;
+        }
+
+        if ($descriptionEn !== '') {
+            $descriptionEnAEnregistrer = $descriptionEn;
+        }
+
         // Validation côté serveur
         $quizManager->validerQuiz($titre);
 
         if ($modeModification) {
-            $quizManager->updateQuiz($idQuiz, $titre, $descriptionAEnregistrer, $imageAEnregistrer);
+            $quizManager->updateQuiz($idQuiz, $titre, $descriptionAEnregistrer, $imageAEnregistrer, $titreEnAEnregistrer, $descriptionEnAEnregistrer);
             header('Location: quiz.php?succes=modifie');
         } else {
-            $quizManager->addQuiz($titre, $descriptionAEnregistrer, $imageAEnregistrer);
+            $quizManager->addQuiz($titre, $descriptionAEnregistrer, $imageAEnregistrer, $titreEnAEnregistrer, $descriptionEnAEnregistrer);
             header('Location: quiz.php?succes=ajoute');
         }
 
@@ -136,8 +152,14 @@ $title = $titrePage . ' | Zoomy';
                         <label for="titre"><?= htmlspecialchars($textes['champ_titre']) ?></label>
                         <input type="text" id="titre" name="titre" class="aero-input" value="<?= htmlspecialchars($titre) ?>" required minlength="3" maxlength="255">
 
+                        <label for="titre_en"><?= htmlspecialchars($textes['champ_titre_en']) ?></label>
+                        <input type="text" id="titre_en" name="titre_en" class="aero-input" value="<?= htmlspecialchars($titreEn) ?>" maxlength="255">
+
                         <label for="description"><?= htmlspecialchars($textes['champ_description']) ?></label>
                         <textarea id="description" name="description" class="aero-input" rows="4"><?= htmlspecialchars($description) ?></textarea>
+
+                        <label for="description_en"><?= htmlspecialchars($textes['champ_description_en']) ?></label>
+                        <textarea id="description_en" name="description_en" class="aero-input" rows="4"><?= htmlspecialchars($descriptionEn) ?></textarea>
 
                         <label for="image"><?= htmlspecialchars($textes['champ_image_quiz']) ?></label>
                         <input type="text" id="image" name="image" class="aero-input" value="<?= htmlspecialchars($image) ?>">

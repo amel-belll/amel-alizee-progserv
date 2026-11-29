@@ -125,8 +125,8 @@ try {
                                         <img src="../images/aesthetics/<?= htmlspecialchars($dernierResultat->getImageAesthetic()) ?>" alt="">
                                     <?php } ?>
                                     <div>
-                                        <p class="texte-doux"><?= htmlspecialchars($dernierResultat->getTitreQuiz()) ?></p>
-                                        <h3><?= htmlspecialchars($dernierResultat->getNomAesthetic()) ?></h3>
+                                        <p class="texte-doux"><?= htmlspecialchars($dernierResultat->getTitreQuizTraduit($langue)) ?></p>
+                                        <h3><?= htmlspecialchars($dernierResultat->getNomAestheticTraduit($langue)) ?></h3>
                                     </div>
                                 </div>
                             <?php } else { ?>

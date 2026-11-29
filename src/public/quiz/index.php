@@ -59,10 +59,10 @@ try {
                                 <?php } ?>
                             </div>
                             <div class="carte-corps">
-                                <h3><?= htmlspecialchars($quiz->getTitre()) ?></h3>
+                                <h3><?= htmlspecialchars($quiz->getTitreTraduit($langue)) ?></h3>
 
-                                <?php if ($quiz->getDescription() !== null) { ?>
-                                    <p class="texte-doux"><?= htmlspecialchars($quiz->getDescription()) ?></p>
+                                <?php if ($quiz->getDescriptionTraduite($langue) !== null) { ?>
+                                    <p class="texte-doux"><?= htmlspecialchars($quiz->getDescriptionTraduite($langue)) ?></p>
                                 <?php } ?>
 
                                 <a href="jouer.php?id=<?= htmlspecialchars($quiz->getId()) ?>&recommencer=1" class="gel-btn green"><?= htmlspecialchars($textes['quiz_faire']) ?></a><!-- ← modifié -->

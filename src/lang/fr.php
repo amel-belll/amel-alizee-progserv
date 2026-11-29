@@ -254,6 +254,13 @@ return [
     'champ_titre_en' => 'Titre en anglais (facultatif)',
     'champ_contenu_en' => 'Contenu en anglais (facultatif)',
 
+    // Traduction du quiz
+    'champ_description_en' => 'Description en anglais (facultatif)',
+    'champ_nom_en' => 'Nom en anglais (facultatif)',
+    'champ_question_en' => 'Question en anglais (facultatif)',
+    'admin_reponses_en_aide' => 'Réponses en anglais (facultatif). Laisse vide pour afficher la réponse en français.',
+    'admin_reponse_en_pour' => 'Réponse en anglais pour',
+
     // Mon espace
     'onglet_mon_espace' => 'Mon espace | Zoomy',
     'mon_espace_titre' => 'Mon espace',

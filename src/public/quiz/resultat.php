@@ -93,15 +93,15 @@ if ($quizTermine) {
                     <p class="message"><?= htmlspecialchars($textes['resultat_pas_fini']) ?></p>
                 <?php } else { ?>
                     <p class="texte-doux"><?= htmlspecialchars($textes['resultat_tu_es']) ?></p>
-                    <h1><?= htmlspecialchars($aesthetic->getNom()) ?></h1>
+                    <h1><?= htmlspecialchars($aesthetic->getNomTraduit($langue)) ?></h1>
 
                     <?php if ($aesthetic->getImage() !== null) { ?>
-                        <img src="../images/aesthetics/<?= htmlspecialchars($aesthetic->getImage()) ?>" alt="<?= htmlspecialchars($aesthetic->getNom()) ?>" class="resultat-image">
+                        <img src="../images/aesthetics/<?= htmlspecialchars($aesthetic->getImage()) ?>" alt="<?= htmlspecialchars($aesthetic->getNomTraduit($langue)) ?>" class="resultat-image">
                         <p class="texte-doux petit"><?= htmlspecialchars($textes['resultat_source']) ?></p>
                     <?php } ?>
 
-                    <?php if ($aesthetic->getDescription() !== null) { ?>
-                        <p><?= htmlspecialchars($aesthetic->getDescription()) ?></p>
+                    <?php if ($aesthetic->getDescriptionTraduite($langue) !== null) { ?>
+                        <p><?= htmlspecialchars($aesthetic->getDescriptionTraduite($langue)) ?></p>
                     <?php } ?>
 
                     <?php if ($enregistre) { ?>
