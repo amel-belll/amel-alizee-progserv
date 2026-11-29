@@ -301,4 +301,8 @@ return [
     'categorie_Mode' => 'Fashion',
     'categorie_Voyages' => 'Travel',
     'categorie_Design' => 'Design',
+
+    'onglet_mes_musiques' => 'My music | Zoomy',
+    'mes_musiques_vide' => 'You have no favourite music yet.',
+    'mes_musiques_voir' => 'See the music',
 ];

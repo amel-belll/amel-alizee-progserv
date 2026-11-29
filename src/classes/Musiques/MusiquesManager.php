@@ -128,4 +128,90 @@ class MusiquesManager {
         $stmt->bindValue(':id', $id);
         $stmt->execute();
     }
+
+    // Ajoute une musique aux favoris d'un membre (sans doublon)
+    public function addFavori(int $idUtilisateur, int $idMusique): void {
+        if ($this->estFavorite($idUtilisateur, $idMusique)) {
+            return;
+        }
+
+        $sql = "INSERT INTO musique_favorite (id_utilisateur, id_musique, date_ajout)
+                VALUES (:id_utilisateur, :id_musique, NOW())";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->bindValue(':id_musique', $idMusique);
+        $stmt->execute();
+    }
+
+    // Retire une musique des favoris d'un membre
+    public function removeFavori(int $idUtilisateur, int $idMusique): void {
+        $sql = "DELETE FROM musique_favorite
+                WHERE id_utilisateur = :id_utilisateur AND id_musique = :id_musique";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->bindValue(':id_musique', $idMusique);
+        $stmt->execute();
+    }
+
+    // Indique si une musique est dans les favoris d'un membre
+    public function estFavorite(int $idUtilisateur, int $idMusique): bool {
+        $sql = "SELECT COUNT(*) AS total FROM musique_favorite
+                WHERE id_utilisateur = :id_utilisateur AND id_musique = :id_musique";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->bindValue(':id_musique', $idMusique);
+        $stmt->execute();
+
+        $ligne = $stmt->fetch();
+
+        return $ligne['total'] > 0;
+    }
+
+    // Retourne la liste des id des musiques favorites d'un membre (pour les cœurs pleins)
+    public function getIdsFavoris(int $idUtilisateur): array {
+        $sql = "SELECT id_musique FROM musique_favorite WHERE id_utilisateur = :id_utilisateur";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->execute();
+
+        $ids = [];
+
+        foreach ($stmt->fetchAll() as $ligne) {
+            $ids[] = $ligne['id_musique'];
+        }
+
+        return $ids;
+    }
+
+    // Retourne les musiques favorites d'un membre, la plus récemment ajoutée en premier
+    public function getMusiquesFavorites(int $idUtilisateur): array {
+        $sql = "SELECT m.id, m.titre, m.artiste, m.genre, m.pochette, m.lien
+                FROM musique_favorite f
+                JOIN musique m ON m.id = f.id_musique
+                WHERE f.id_utilisateur = :id_utilisateur
+                ORDER BY f.date_ajout DESC";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->execute();
+
+        $musiques = [];
+
+        foreach ($stmt->fetchAll() as $ligne) {
+            $musiques[] = new Musique(
+                $ligne['id'],
+                $ligne['titre'],
+                $ligne['artiste'],
+                $ligne['genre'],
+                $ligne['pochette'],
+                $ligne['lien']
+            );
+        }
+
+        return $musiques;
+    }
 }
