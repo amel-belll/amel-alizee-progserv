@@ -289,4 +289,8 @@ return [
     'categorie_Mode' => 'Mode',
     'categorie_Voyages' => 'Voyages',
     'categorie_Design' => 'Design',
+
+    'onglet_mes_musiques' => 'Mes musiques | Zoomy',
+    'mes_musiques_vide' => "Tu n'as pas encore de musiques favorites.",
+    'mes_musiques_voir' => 'Voir les musiques',
 ];

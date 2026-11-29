@@ -8,6 +8,7 @@ require_once __DIR__ . '/../../utils/roles.php';
 use Utilisateurs\UtilisateursManager;
 use Quiz\QuizManager;
 use Images\ImagesManager;
+use Musiques\MusiquesManager;
 
 $title = $textes['onglet_mon_espace'];
 $racine = '../';
@@ -20,6 +21,7 @@ $erreur = null;
 $utilisateur = null;
 $dernierResultat = null;
 $imagesFavorites = [];
+$musiquesFavorites = [];
 
 try {
     $utilisateursManager = new UtilisateursManager();
@@ -36,6 +38,9 @@ try {
     // (getImagesFavorites trie déjà de la plus récente à la plus ancienne)
     $imagesManager = new ImagesManager();
     $imagesFavorites = array_slice($imagesManager->getImagesFavorites($_SESSION['utilisateur_id']), 0, 3);
+    // Les 3 dernières musiques mises en favori
+    $musiquesManager = new MusiquesManager();
+    $musiquesFavorites = array_slice($musiquesManager->getMusiquesFavorites($_SESSION['utilisateur_id']), 0, 3);
 } catch (Exception $e) {
     $erreur = $textes['erreur_generale'];
 }
@@ -138,9 +143,12 @@ try {
                             <span class="win-btns" aria-hidden="true"><span class="win-btn">–</span><span class="win-btn">□</span><span class="win-btn close">✕</span></span>
                         </div>
                         <div class="fenetre-corps">
-                            <?php if (empty($imagesFavorites)) { ?>
+                            <?php if (empty($imagesFavorites) && empty($musiquesFavorites)) { ?>
                                 <p class="texte-doux"><?= htmlspecialchars($textes['mon_espace_pas_favoris']) ?></p>
                             <?php } else { ?>
+                                <?php foreach ($musiquesFavorites as $musique) { ?>
+                                    <p>♪ <a href="../musiques/index.php?id=<?= $musique->getId() ?>"><b><?= htmlspecialchars($musique->getTitre()) ?></b></a> — <?= htmlspecialchars($musique->getArtiste()) ?></p>
+                                <?php } ?>
                                 <div class="favoris-recents">
                                     <?php foreach ($imagesFavorites as $image) { ?>
                                         <a href="mes-images.php">
