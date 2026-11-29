@@ -21,6 +21,8 @@ return [
     // Gallery page
     'galerie_titre' => 'Image gallery',
     'galerie_vide' => 'No images yet.',
+    'galerie_favori_ajouter' => 'Add to favourites',
+    'galerie_favori_retirer' => 'Remove from favourites',
 
     // Tab titles
     'onglet_musiques' => 'Music | Zoomy',
@@ -278,6 +280,9 @@ return [
     'mon_espace_pas_favoris' => 'No favourites yet.',
     'mon_espace_mes_musiques' => 'My music',
     'mon_espace_mes_images' => 'My images',
+    'onglet_mes_images' => 'My images | Zoomy',
+    'mes_images_vide' => 'You have no favourite images yet.',
+    'mes_images_voir_galerie' => 'See the gallery',
 
     // Edit profile
     'onglet_profil' => 'Edit my profile | Zoomy',
