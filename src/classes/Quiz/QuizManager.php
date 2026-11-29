@@ -16,7 +16,7 @@ class QuizManager {
 
     public function getQuiz(): array {
         // Définition de la requête SQL pour récupérer tous les quiz
-        $sql = "SELECT id, titre, description, image
+        $sql = "SELECT id, titre, description, image, titre_en, description_en
                 FROM quiz
                 ORDER BY id DESC";
 
@@ -37,7 +37,9 @@ class QuizManager {
                 $ligne['id'],
                 $ligne['titre'],
                 $ligne['description'],
-                $ligne['image']
+                $ligne['image'],
+                $ligne['titre_en'],
+                $ligne['description_en']
             );
         }
 
@@ -46,7 +48,7 @@ class QuizManager {
     }
     // Récupère un seul quiz à partir de son id (ou null s'il n'existe pas)
     public function getQuizParId(int $id): ?Quiz {
-        $sql = "SELECT id, titre, description, image
+        $sql = "SELECT id, titre, description, image, titre_en, description_en
                 FROM quiz
                 WHERE id = :id";
 
@@ -64,13 +66,15 @@ class QuizManager {
             $ligne['id'],
             $ligne['titre'],
             $ligne['description'],
-            $ligne['image']
+            $ligne['image'],
+            $ligne['titre_en'],
+            $ligne['description_en']
         );
     }
     // Récupère les questions d'un quiz, chacune avec ses réponses
     public function getQuestions(int $idQuiz): array {
         // 1. Les questions du quiz, dans l'ordre
-        $sql = "SELECT id, texte
+        $sql = "SELECT id, texte, texte_en
                 FROM question
                 WHERE id_quiz = :id_quiz
                 ORDER BY ordre";
@@ -82,7 +86,7 @@ class QuizManager {
         $lignesQuestions = $stmt->fetchAll();
 
         // 2. Pour chaque question, on va chercher ses réponses
-        $sqlReponses = "SELECT id, texte, id_aesthetic
+        $sqlReponses = "SELECT id, texte, id_aesthetic, texte_en
                         FROM reponse
                         WHERE id_question = :id_question";
 
@@ -103,7 +107,8 @@ class QuizManager {
                 $reponses[] = new Reponse(
                     $ligneReponse['id'],
                     $ligneReponse['texte'],
-                    $ligneReponse['id_aesthetic']
+                    $ligneReponse['id_aesthetic'],
+                    $ligneReponse['texte_en']
                 );
             }
 
@@ -111,7 +116,8 @@ class QuizManager {
             $questions[] = new Question(
                 $ligneQuestion['id'],
                 $ligneQuestion['texte'],
-                $reponses
+                $reponses,
+                $ligneQuestion['texte_en']
             );
         }
 
@@ -119,7 +125,7 @@ class QuizManager {
     }
     // Récupère un aesthetic à partir de son id (ou null s'il n'existe pas)
     public function getAesthetic(int $id): ?Aesthetic {
-        $sql = "SELECT id, nom, description, image
+        $sql = "SELECT id, nom, description, image, nom_en, description_en
                 FROM aesthetic
                 WHERE id = :id";
 
@@ -137,7 +143,9 @@ class QuizManager {
             $ligne['id'],
             $ligne['nom'],
             $ligne['description'],
-            $ligne['image']
+            $ligne['image'],
+            $ligne['nom_en'],
+            $ligne['description_en']
         );
     }
 
@@ -155,8 +163,8 @@ class QuizManager {
 
     // Récupère tous les résultats de quiz d'un utilisateur, du plus récent au plus ancien
     public function getResultatsUtilisateur(int $idUtilisateur): array {
-        $sql = "SELECT r.date, q.id AS id_quiz, q.titre AS titre_quiz,
-                       a.nom AS nom_aesthetic, a.image AS image_aesthetic
+        $sql = "SELECT r.date, q.id AS id_quiz, q.titre AS titre_quiz, q.titre_en AS titre_quiz_en,
+                       a.nom AS nom_aesthetic, a.nom_en AS nom_aesthetic_en, a.image AS image_aesthetic
                 FROM resultat_quiz r
                 JOIN quiz q ON r.id_quiz = q.id
                 JOIN aesthetic a ON r.id_aesthetic = a.id
@@ -177,7 +185,9 @@ class QuizManager {
                 $ligne['id_quiz'],
                 $ligne['titre_quiz'],
                 $ligne['nom_aesthetic'],
-                $ligne['image_aesthetic']
+                $ligne['image_aesthetic'],
+                $ligne['titre_quiz_en'],
+                $ligne['nom_aesthetic_en']
             );
         }
 
@@ -221,32 +231,43 @@ class QuizManager {
         }
     }
 
-    // Ajoute un nouveau quiz
-    public function addQuiz(string $titre, ?string $description, ?string $image): void {
-        $sql = "INSERT INTO quiz (titre, description, image) VALUES (:titre, :description, :image)";
+    // Ajoute un nouveau quiz (le titre et la description en anglais sont facultatifs)
+    public function addQuiz(string $titre, ?string $description, ?string $image, ?string $titreEn = null, ?string $descriptionEn = null): void {
+        $sql = "INSERT INTO quiz (titre, description, image, titre_en, description_en)
+                VALUES (:titre, :description, :image, :titre_en, :description_en)";
 
         $stmt = $this->database->getPdo()->prepare($sql);
         $stmt->bindValue(':titre', $titre);
         $stmt->bindValue(':description', $description);
         $stmt->bindValue(':image', $image);
+        $stmt->bindValue(':titre_en', $titreEn);
+        $stmt->bindValue(':description_en', $descriptionEn);
         $stmt->execute();
     }
 
     // Modifie un quiz existant
-    public function updateQuiz(int $id, string $titre, ?string $description, ?string $image): void {
-        $sql = "UPDATE quiz SET titre = :titre, description = :description, image = :image WHERE id = :id";
+    public function updateQuiz(int $id, string $titre, ?string $description, ?string $image, ?string $titreEn = null, ?string $descriptionEn = null): void {
+        $sql = "UPDATE quiz
+                SET titre = :titre, description = :description, image = :image,
+                    titre_en = :titre_en, description_en = :description_en
+                WHERE id = :id";
 
         $stmt = $this->database->getPdo()->prepare($sql);
         $stmt->bindValue(':titre', $titre);
         $stmt->bindValue(':description', $description);
         $stmt->bindValue(':image', $image);
+        $stmt->bindValue(':titre_en', $titreEn);
+        $stmt->bindValue(':description_en', $descriptionEn);
         $stmt->bindValue(':id', $id);
         $stmt->execute();
     }
 
     // Récupère tous les aesthetics d'un quiz
     public function getAesthetics(int $idQuiz): array {
-        $sql = "SELECT id, nom, description, image FROM aesthetic WHERE id_quiz = :id_quiz ORDER BY id";
+        $sql = "SELECT id, nom, description, image, nom_en, description_en
+                FROM aesthetic
+                WHERE id_quiz = :id_quiz
+                ORDER BY id";
 
         $stmt = $this->database->getPdo()->prepare($sql);
         $stmt->bindValue(':id_quiz', $idQuiz);
@@ -261,7 +282,9 @@ class QuizManager {
                 $ligne['id'],
                 $ligne['nom'],
                 $ligne['description'],
-                $ligne['image']
+                $ligne['image'],
+                $ligne['nom_en'],
+                $ligne['description_en']
             );
         }
 
@@ -275,27 +298,34 @@ class QuizManager {
         }
     }
 
-    // Ajoute un aesthetic à un quiz
-    public function addAesthetic(int $idQuiz, string $nom, ?string $description, ?string $image): void {
-        $sql = "INSERT INTO aesthetic (nom, description, image, id_quiz) VALUES (:nom, :description, :image, :id_quiz)";
+    // Ajoute un aesthetic à un quiz (le nom et la description en anglais sont facultatifs)
+    public function addAesthetic(int $idQuiz, string $nom, ?string $description, ?string $image, ?string $nomEn = null, ?string $descriptionEn = null): void {
+        $sql = "INSERT INTO aesthetic (nom, description, image, id_quiz, nom_en, description_en)
+                VALUES (:nom, :description, :image, :id_quiz, :nom_en, :description_en)";
 
         $stmt = $this->database->getPdo()->prepare($sql);
         $stmt->bindValue(':nom', $nom);
         $stmt->bindValue(':description', $description);
         $stmt->bindValue(':image', $image);
         $stmt->bindValue(':id_quiz', $idQuiz);
+        $stmt->bindValue(':nom_en', $nomEn);
+        $stmt->bindValue(':description_en', $descriptionEn);
         $stmt->execute();
     }
 
     // Modifie un aesthetic (seulement s'il appartient bien à ce quiz)
-    public function updateAesthetic(int $id, int $idQuiz, string $nom, ?string $description, ?string $image): void {
-        $sql = "UPDATE aesthetic SET nom = :nom, description = :description, image = :image
+    public function updateAesthetic(int $id, int $idQuiz, string $nom, ?string $description, ?string $image, ?string $nomEn = null, ?string $descriptionEn = null): void {
+        $sql = "UPDATE aesthetic
+                SET nom = :nom, description = :description, image = :image,
+                    nom_en = :nom_en, description_en = :description_en
                 WHERE id = :id AND id_quiz = :id_quiz";
 
         $stmt = $this->database->getPdo()->prepare($sql);
         $stmt->bindValue(':nom', $nom);
         $stmt->bindValue(':description', $description);
         $stmt->bindValue(':image', $image);
+        $stmt->bindValue(':nom_en', $nomEn);
+        $stmt->bindValue(':description_en', $descriptionEn);
         $stmt->bindValue(':id', $id);
         $stmt->bindValue(':id_quiz', $idQuiz);
         $stmt->execute();
@@ -322,7 +352,7 @@ class QuizManager {
     public function getQuestion(int $idQuestion, int $idQuiz): ?Question {
         $pdo = $this->database->getPdo();
 
-        $stmt = $pdo->prepare("SELECT id, texte FROM question WHERE id = :id AND id_quiz = :id_quiz");
+        $stmt = $pdo->prepare("SELECT id, texte, texte_en FROM question WHERE id = :id AND id_quiz = :id_quiz");
         $stmt->bindValue(':id', $idQuestion);
         $stmt->bindValue(':id_quiz', $idQuiz);
         $stmt->execute();
@@ -334,17 +364,17 @@ class QuizManager {
         }
 
         // Les réponses de cette question
-        $stmtReponses = $pdo->prepare("SELECT id, texte, id_aesthetic FROM reponse WHERE id_question = :id_question");
+        $stmtReponses = $pdo->prepare("SELECT id, texte, id_aesthetic, texte_en FROM reponse WHERE id_question = :id_question");
         $stmtReponses->bindValue(':id_question', $idQuestion);
         $stmtReponses->execute();
 
         $reponses = [];
 
         foreach ($stmtReponses->fetchAll() as $ligneReponse) {
-            $reponses[] = new Reponse($ligneReponse['id'], $ligneReponse['texte'], $ligneReponse['id_aesthetic']);
+            $reponses[] = new Reponse($ligneReponse['id'], $ligneReponse['texte'], $ligneReponse['id_aesthetic'], $ligneReponse['texte_en']);
         }
 
-        return new Question($ligne['id'], $ligne['texte'], $reponses);
+        return new Question($ligne['id'], $ligne['texte'], $reponses, $ligne['texte_en']);
     }
 
     // Vérifie une question et ses réponses
@@ -369,23 +399,33 @@ class QuizManager {
     }
 
     // Enregistre les réponses d'une question (les réponses vides sont ignorées)
-    private function addReponses(int $idQuestion, array $reponses): void {
+    // $reponses et $reponsesEn sont des tableaux [id de l'aesthetic => texte de la réponse]
+    private function addReponses(int $idQuestion, array $reponses, array $reponsesEn): void {
         $stmt = $this->database->getPdo()->prepare(
-            "INSERT INTO reponse (texte, id_question, id_aesthetic) VALUES (:texte, :id_question, :id_aesthetic)"
+            "INSERT INTO reponse (texte, id_question, id_aesthetic, texte_en)
+             VALUES (:texte, :id_question, :id_aesthetic, :texte_en)"
         );
 
         foreach ($reponses as $idAesthetic => $texteReponse) {
             if (trim($texteReponse) !== '') {
+                // La traduction anglaise de cette réponse : null si elle est vide ou absente
+                $texteReponseEn = null;
+
+                if (isset($reponsesEn[$idAesthetic]) && trim($reponsesEn[$idAesthetic]) !== '') {
+                    $texteReponseEn = trim($reponsesEn[$idAesthetic]);
+                }
+
                 $stmt->bindValue(':texte', trim($texteReponse));
                 $stmt->bindValue(':id_question', $idQuestion);
                 $stmt->bindValue(':id_aesthetic', (int) $idAesthetic);
+                $stmt->bindValue(':texte_en', $texteReponseEn);
                 $stmt->execute();
             }
         }
     }
 
-    // Ajoute une question à la fin d'un quiz, avec ses réponses
-    public function addQuestion(int $idQuiz, string $texte, array $reponses): void {
+    // Ajoute une question à la fin d'un quiz, avec ses réponses (et leurs traductions anglaises facultatives)
+    public function addQuestion(int $idQuiz, string $texte, array $reponses, ?string $texteEn = null, array $reponsesEn = []): void {
         $pdo = $this->database->getPdo();
 
         // La nouvelle question prend l'ordre suivant (le plus grand + 1)
@@ -400,24 +440,26 @@ class QuizManager {
             $ordre = $ligne['dernier'] + 1;
         }
 
-        $stmt = $pdo->prepare("INSERT INTO question (texte, ordre, id_quiz) VALUES (:texte, :ordre, :id_quiz)");
+        $stmt = $pdo->prepare("INSERT INTO question (texte, ordre, id_quiz, texte_en) VALUES (:texte, :ordre, :id_quiz, :texte_en)");
         $stmt->bindValue(':texte', $texte);
         $stmt->bindValue(':ordre', $ordre);
         $stmt->bindValue(':id_quiz', $idQuiz);
+        $stmt->bindValue(':texte_en', $texteEn);
         $stmt->execute();
 
         // L'id de la question qui vient d'être créée
         $idQuestion = (int) $pdo->lastInsertId();
 
-        $this->addReponses($idQuestion, $reponses);
+        $this->addReponses($idQuestion, $reponses, $reponsesEn);
     }
 
     // Modifie une question : nouveau texte, et on remplace toutes ses réponses
-    public function updateQuestion(int $idQuestion, int $idQuiz, string $texte, array $reponses): void {
+    public function updateQuestion(int $idQuestion, int $idQuiz, string $texte, array $reponses, ?string $texteEn = null, array $reponsesEn = []): void {
         $pdo = $this->database->getPdo();
 
-        $stmt = $pdo->prepare("UPDATE question SET texte = :texte WHERE id = :id AND id_quiz = :id_quiz");
+        $stmt = $pdo->prepare("UPDATE question SET texte = :texte, texte_en = :texte_en WHERE id = :id AND id_quiz = :id_quiz");
         $stmt->bindValue(':texte', $texte);
+        $stmt->bindValue(':texte_en', $texteEn);
         $stmt->bindValue(':id', $idQuestion);
         $stmt->bindValue(':id_quiz', $idQuiz);
         $stmt->execute();
@@ -427,7 +469,7 @@ class QuizManager {
         $stmt->bindValue(':id', $idQuestion);
         $stmt->execute();
 
-        $this->addReponses($idQuestion, $reponses);
+        $this->addReponses($idQuestion, $reponses, $reponsesEn);
     }
 
     // Supprime une question et ses réponses
