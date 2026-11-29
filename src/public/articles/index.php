@@ -61,7 +61,7 @@ try {
                 <div class="filtres">
                     <a href="index.php" class="gel-btn sm <?= $categorieChoisie === null ? '' : 'ghost' ?>"><?= htmlspecialchars($textes['articles_tous']) ?></a><!-- ← modifié -->
                     <?php foreach (CATEGORIES as $categorie) { ?>
-                        <a href="index.php?categorie=<?= htmlspecialchars($categorie) ?>" class="gel-btn sm <?= $categorieChoisie === $categorie ? '' : 'ghost' ?>"><?= htmlspecialchars($categorie) ?></a>
+                        <a href="index.php?categorie=<?= htmlspecialchars($categorie) ?>" class="gel-btn sm <?= $categorieChoisie === $categorie ? '' : 'ghost' ?>"><?= htmlspecialchars($textes['categorie_' . $categorie]) ?></a>
                     <?php } ?>
                 </div>
 
@@ -83,7 +83,7 @@ try {
                             </div>
                             <div class="carte-corps">
                                 <div class="carte-infos">
-                                    <span class="chip"><?= htmlspecialchars($article->getCategorie()) ?></span>
+                                    <span class="chip"><?= htmlspecialchars($textes['categorie_' . $article->getCategorie()]) ?></span>
                                     <?= htmlspecialchars($article->getDatePublication()->format('d.m.Y')) ?>
                                 </div>
                                 <h3><?= htmlspecialchars($article->getTitreTraduit($langue)) ?></h3>

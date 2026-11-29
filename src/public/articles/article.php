@@ -62,7 +62,7 @@ if ($article !== null) {
                     <a href="index.php" class="gel-btn ghost sm"><?= htmlspecialchars($textes['article_retour']) ?></a><!-- ← modifié -->
 
                     <p class="infos">
-                        <span class="chip"><?= htmlspecialchars($article->getCategorie()) ?></span>
+                        <span class="chip"><?= htmlspecialchars($textes['categorie_' . $article->getCategorie()]) ?></span>
                         <?= htmlspecialchars($article->getDatePublication()->format('d.m.Y')) ?>
                         · <?= htmlspecialchars($textes['article_par']) ?> <b><?= htmlspecialchars($article->getAuteur()) ?></b><!-- ← modifié -->
                     </p>
