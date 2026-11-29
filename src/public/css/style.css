@@ -1343,3 +1343,17 @@ a.carte:hover .carte-image img {
 	gap: 1rem;
 	margin-top: 1.5rem;
 }
+/* Mon espace : miniatures des favoris récents */
+.favoris-recents {
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.favoris-recents img {
+	width: 120px;
+	height: 120px;
+	object-fit: cover;
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

@@ -69,7 +69,7 @@ try {
 
                             <figcaption>
                                 <span><?= htmlspecialchars($image->getTitre()) ?></span>
-                                <span class="chip"><?= htmlspecialchars($image->getCategorie()) ?></span>
+                                <span class="chip"><?= htmlspecialchars($textes['categorie_' . $image->getCategorie()]) ?></span>
                             </figcaption>
                         </figure>
                     <?php } ?>
