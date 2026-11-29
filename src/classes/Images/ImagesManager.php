@@ -143,4 +143,89 @@ class ImagesManager {
         $stmt->bindValue(':id', $id);
         $stmt->execute();
     }
+
+    // Ajoute une image aux favoris d'un membre (sans doublon)
+    public function addFavori(int $idUtilisateur, int $idImage): void {
+        if ($this->estFavorite($idUtilisateur, $idImage)) {
+            return;
+        }
+
+        $sql = "INSERT INTO image_favorite (id_utilisateur, id_image, date_ajout)
+                VALUES (:id_utilisateur, :id_image, NOW())";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->bindValue(':id_image', $idImage);
+        $stmt->execute();
+    }
+
+    // Retire une image des favoris d'un membre
+    public function removeFavori(int $idUtilisateur, int $idImage): void {
+        $sql = "DELETE FROM image_favorite
+                WHERE id_utilisateur = :id_utilisateur AND id_image = :id_image";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->bindValue(':id_image', $idImage);
+        $stmt->execute();
+    }
+
+    // Indique si une image est dans les favoris d'un membre
+    public function estFavorite(int $idUtilisateur, int $idImage): bool {
+        $sql = "SELECT COUNT(*) AS total FROM image_favorite
+                WHERE id_utilisateur = :id_utilisateur AND id_image = :id_image";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->bindValue(':id_image', $idImage);
+        $stmt->execute();
+
+        $ligne = $stmt->fetch();
+
+        return $ligne['total'] > 0;
+    }
+
+    // Retourne la liste des id des images favorites d'un membre (pour afficher les cœurs pleins)
+    public function getIdsFavoris(int $idUtilisateur): array {
+        $sql = "SELECT id_image FROM image_favorite WHERE id_utilisateur = :id_utilisateur";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->execute();
+
+        $ids = [];
+
+        foreach ($stmt->fetchAll() as $ligne) {
+            $ids[] = $ligne['id_image'];
+        }
+
+        return $ids;
+    }
+
+    // Retourne les images favorites d'un membre, la plus récemment ajoutée en premier
+    public function getImagesFavorites(int $idUtilisateur): array {
+        $sql = "SELECT i.id, i.titre, i.fichier, c.nom AS categorie
+                FROM image_favorite f
+                JOIN image i ON i.id = f.id_image
+                JOIN categorie c ON c.id = i.id_categorie
+                WHERE f.id_utilisateur = :id_utilisateur
+                ORDER BY f.date_ajout DESC";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur);
+        $stmt->execute();
+
+        $images = [];
+
+        foreach ($stmt->fetchAll() as $ligne) {
+            $images[] = new Image(
+                $ligne['id'],
+                $ligne['titre'],
+                $ligne['fichier'],
+                $ligne['categorie']
+            );
+        }
+
+        return $images;
+    }
 }

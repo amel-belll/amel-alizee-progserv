@@ -21,6 +21,8 @@ return [
     // Page de la galerie
     'galerie_titre' => 'Galerie d\'images',
     'galerie_vide' => 'Aucune image pour le moment.',
+    'galerie_favori_ajouter' => 'Ajouter aux favoris',
+    'galerie_favori_retirer' => 'Retirer des favoris',
 
     // Titres des onglets
     'onglet_musiques' => 'Musiques | Zoomy',
@@ -266,6 +268,9 @@ return [
     'mon_espace_pas_favoris' => 'Pas encore de favoris.',
     'mon_espace_mes_musiques' => 'Mes musiques',
     'mon_espace_mes_images' => 'Mes images',
+    'onglet_mes_images' => 'Mes images | Zoomy',
+    'mes_images_vide' => "Tu n'as pas encore d'images favorites.",
+    'mes_images_voir_galerie' => 'Voir la galerie',
 
     // Modifier le profil
     'onglet_profil' => 'Modifier mon profil | Zoomy',
