@@ -112,4 +112,125 @@ class UtilisateursManager {
             (bool) $ligne['est_valide']
         );
     }
+
+    // Récupère un utilisateur à partir de son id (avec son humeur, sa description et son avatar)
+    public function getUtilisateurParId(int $id): ?Utilisateur {
+        $sql = "SELECT * FROM utilisateur WHERE id = :id";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        $ligne = $stmt->fetch();
+
+        if ($ligne === false) {
+            return null;
+        }
+
+        return new Utilisateur(
+            $ligne['id'],
+            $ligne['pseudo'],
+            $ligne['email'],
+            $ligne['mot_de_passe'],
+            $ligne['role'],
+            (bool) $ligne['est_valide'],
+            $ligne['humeur'],
+            $ligne['description'],
+            $ligne['avatar']
+        );
+    }
+
+    // La liste des Mii qu'on peut choisir : mi-1.png à mi-22.png
+    public function getAvatarsDisponibles(): array {
+        $avatars = [];
+
+        for ($i = 1; $i <= 22; $i++) {
+            $avatars[] = 'mi-' . $i . '.png';
+        }
+
+        return $avatars;
+    }
+
+    // Vérifie si un pseudo est déjà pris par QUELQU'UN D'AUTRE
+    public function pseudoExistePourAutre(string $pseudo, int $idUtilisateur): bool {
+        $sql = "SELECT id FROM utilisateur WHERE pseudo = :pseudo AND id != :id";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':pseudo', $pseudo);
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+
+        return $stmt->fetch() !== false;
+    }
+
+    // Vérifie les données du profil (lance une exception avec une clé de traduction)
+    public function validerProfil(int $idUtilisateur, string $pseudo, string $humeur, string $description, string $avatar): void {
+        if (strlen($pseudo) < 3 || strlen($pseudo) > 30) {
+            throw new Exception('erreur_pseudo_longueur');
+        }
+
+        if ($this->pseudoExistePourAutre($pseudo, $idUtilisateur)) {
+            throw new Exception('erreur_pseudo_utilise');
+        }
+
+        if (strlen($humeur) > 150) {
+            throw new Exception('erreur_humeur_longueur');
+        }
+
+        if (strlen($description) > 1000) {
+            throw new Exception('erreur_description_longueur');
+        }
+
+        // L'avatar doit faire partie de la liste (comme les catégories des articles)
+        if (!in_array($avatar, $this->getAvatarsDisponibles())) {
+            throw new Exception('erreur_avatar_invalide');
+        }
+    }
+
+    // Enregistre les modifications du profil
+    public function updateProfil(int $idUtilisateur, string $pseudo, ?string $humeur, ?string $description, string $avatar): void {
+        $sql = "UPDATE utilisateur
+                SET pseudo = :pseudo, humeur = :humeur, description = :description, avatar = :avatar
+                WHERE id = :id";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':pseudo', $pseudo);
+        $stmt->bindValue(':humeur', $humeur);
+        $stmt->bindValue(':description', $description);
+        $stmt->bindValue(':avatar', $avatar);
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+    }
+
+    // Supprime un compte et tout ce qui lui est lié
+    public function removeUtilisateur(int $idUtilisateur): void {
+        $pdo = $this->database->getPdo();
+
+        // Un compte qui a écrit des articles ne peut pas être supprimé (les articles en ont besoin)
+        $stmt = $pdo->prepare("SELECT id FROM article WHERE id_auteur = :id");
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+
+        if ($stmt->fetch() !== false) {
+            throw new Exception('erreur_suppression_auteur');
+        }
+
+        // Les favoris et les résultats de quiz
+        $stmt = $pdo->prepare("DELETE FROM musique_favorite WHERE id_utilisateur = :id");
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+
+        $stmt = $pdo->prepare("DELETE FROM image_favorite WHERE id_utilisateur = :id");
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+
+        $stmt = $pdo->prepare("DELETE FROM resultat_quiz WHERE id_utilisateur = :id");
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+
+        // Enfin, le compte
+        $stmt = $pdo->prepare("DELETE FROM utilisateur WHERE id = :id");
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+    }
 }

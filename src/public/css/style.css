@@ -1195,3 +1195,151 @@ a.carte:hover .carte-image img {
 	object-fit: cover;
 	border-radius: 8px;
 }
+
+/* ---------- Mon espace (comme la maquette) ---------- */
+.mon-espace {
+	display: grid;
+	gap: 1.5rem;
+	align-items: start;
+}
+
+/* Sur grand écran : colonne de gauche de 320px, colonne de droite qui prend le reste */
+@media (min-width: 1024px) {
+	.mon-espace {
+		grid-template-columns: 320px 1fr;
+	}
+}
+
+.mon-espace-droite {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.profil-carte {
+	display: grid;
+	gap: 1rem;
+	justify-items: center;
+	text-align: center;
+}
+
+.profil-carte h1 {
+	margin: 0;
+	font-size: 1.6rem;
+}
+
+/* L'avatar : un carré arrondi avec un dégradé et l'icône au centre */
+.avatar {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0.25rem;
+	border-radius: 12px;
+	border: 2px solid #fff;
+	box-shadow: 0 3px 8px rgba(0, 60, 110, 0.3);
+	background: linear-gradient(160deg, #fff, #bfeaff);
+}
+
+.avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+.avatar.grand {
+	width: 9rem;
+	height: 9rem;
+	border-radius: 20px;
+}
+
+/* L'encadré « En ligne — humeur du moment » */
+.humeur {
+	width: 100%;
+	padding: 0.75rem;
+	border-radius: 12px;
+	text-align: left;
+	background: linear-gradient(180deg, #fff, #e0f2fe);
+	border: 1px solid #bae6fd;
+}
+
+.humeur p {
+	margin: 0;
+}
+
+.en-ligne {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.75rem;
+	font-weight: 800;
+	color: #3fae2a;
+}
+
+.point-vert {
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	background: #8fdc3a;
+	border: 1px solid #3fae2a;
+}
+
+/* Dernier résultat : petite image à gauche, texte à droite */
+.dernier-resultat {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+}
+
+.dernier-resultat img {
+	width: 7rem;
+	height: 5rem;
+	object-fit: cover;
+	border-radius: 8px;
+}
+
+.dernier-resultat h3,
+.dernier-resultat p {
+	margin: 0;
+}
+
+/* ---------- Choix du Mii dans le profil ---------- */
+.choix-avatars {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+	gap: 0.75rem;
+}
+
+.choix-avatar {
+	display: block;
+	cursor: pointer;
+}
+
+/* On cache le bouton radio : on clique directement sur l'image */
+.choix-avatar input {
+	position: absolute;
+	opacity: 0;
+}
+
+.choix-avatar img {
+	width: 100%;
+	border-radius: 12px;
+	border: 3px solid #fff;
+	background: linear-gradient(160deg, #fff, #bfeaff);
+	box-shadow: 0 2px 6px rgba(0, 60, 110, 0.25);
+}
+
+/* Le Mii choisi est entouré en bleu */
+.choix-avatar:has(input:checked) img {
+	border-color: #22a7e6;
+	box-shadow: 0 0 0 3px rgba(34, 167, 230, 0.4);
+}
+
+.profil-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}

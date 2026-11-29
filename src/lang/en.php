@@ -263,4 +263,33 @@ return [
     // Article translation
     'champ_titre_en' => 'Title in English (optional)',
     'champ_contenu_en' => 'Content in English (optional)',
+
+    // My space
+    'onglet_mon_espace' => 'My space | Zoomy',
+    'mon_espace_titre' => 'My space',
+    'mon_espace_en_ligne' => 'Online — current mood',
+    'mon_espace_pas_humeur' => 'No mood yet… edit your profile!',
+    'mon_espace_modifier_profil' => 'Edit my profile',
+    'mon_espace_a_propos' => 'About me',
+    'mon_espace_pas_description' => 'You have not written a description yet.',
+    'mon_espace_dernier_resultat' => 'Latest quiz result',
+    'mon_espace_aucun_resultat' => 'You have not taken any quiz yet.',
+    'mon_espace_favoris' => 'Recent favourites',
+    'mon_espace_pas_favoris' => 'No favourites yet.',
+    'mon_espace_mes_musiques' => 'My music',
+    'mon_espace_mes_images' => 'My images',
+
+    // Edit profile
+    'onglet_profil' => 'Edit my profile | Zoomy',
+    'profil_retour' => '← Back to my space',
+    'champ_avatar' => 'Choose your Mii',
+    'champ_humeur' => 'Current mood (optional)',
+    'champ_description_profil' => 'Description (optional)',
+    'profil_modifie' => 'Your profile has been updated.',
+    'profil_supprimer_compte' => 'Delete my account',
+    'profil_confirmer_suppression' => 'Delete your account? Your favourites and results will also be deleted. This cannot be undone.',
+    'erreur_humeur_longueur' => 'The mood must be at most 150 characters long.',
+    'erreur_description_longueur' => 'The description must be at most 1000 characters long.',
+    'erreur_avatar_invalide' => 'Choose a Mii from the list.',
+    'erreur_suppression_auteur' => 'This account has written articles: it cannot be deleted.',
 ];
