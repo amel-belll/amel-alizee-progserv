@@ -81,7 +81,7 @@ if ($nombreQuestions > 0) {
 
 // Titre de l'onglet du navigateur
 if ($quiz !== null) {
-    $title = $quiz->getTitre() . ' | Zoomy';
+    $title = $quiz->getTitreTraduit($langue) . ' | Zoomy';
 } else {
     $title = $textes['quiz_introuvable'] . ' | Zoomy';
 }
@@ -98,7 +98,7 @@ if ($quiz !== null) {
     <main>
         <section class="aero-window quiz-jeu">
             <div class="aero-titlebar">
-                <span class="titre"><?= $quiz !== null ? htmlspecialchars($quiz->getTitre()) : htmlspecialchars($textes['quiz_introuvable']) ?></span>
+                <span class="titre"><?= $quiz !== null ? htmlspecialchars($quiz->getTitreTraduit($langue)) : htmlspecialchars($textes['quiz_introuvable']) ?></span>
                 <span class="win-btns" aria-hidden="true"><span class="win-btn">–</span><span class="win-btn">□</span><span class="win-btn close">✕</span></span>
             </div>
 
@@ -121,14 +121,14 @@ if ($quiz !== null) {
                     </div>
 
                     <!-- Question actuelle -->
-                    <h2 class="quiz-question"><?= htmlspecialchars($question->getTexte()) ?></h2>
+                    <h2 class="quiz-question"><?= htmlspecialchars($question->getTexteTraduit($langue)) ?></h2>
 
                     <form action="jouer.php?id=<?= htmlspecialchars($quiz->getId()) ?>" method="POST">
                         <div class="quiz-choix">
                             <?php foreach ($question->getReponses() as $reponse) { ?>
                                 <label class="choix">
                                     <input type="radio" name="reponse" value="<?= htmlspecialchars($reponse->getId()) ?>" required>
-                                    <?= htmlspecialchars($reponse->getTexte()) ?>
+                                    <?= htmlspecialchars($reponse->getTexteTraduit($langue)) ?>
                                 </label>
                             <?php } ?>
                         </div>

@@ -56,15 +56,15 @@ try {
                         <div class="carte">
                             <div class="carte-image">
                                 <?php if ($resultat->getImageAesthetic() !== null) { ?>
-                                    <img src="../images/aesthetics/<?= htmlspecialchars($resultat->getImageAesthetic()) ?>" alt="<?= htmlspecialchars($resultat->getNomAesthetic()) ?>">
+                                    <img src="../images/aesthetics/<?= htmlspecialchars($resultat->getImageAesthetic()) ?>" alt="<?= htmlspecialchars($resultat->getNomAestheticTraduit($langue)) ?>">
                                 <?php } ?>
                             </div>
                             <div class="carte-corps">
                                 <div class="carte-infos">
-                                    <span class="chip"><?= htmlspecialchars($resultat->getTitreQuiz()) ?></span>
+                                    <span class="chip"><?= htmlspecialchars($resultat->getTitreQuizTraduit($langue)) ?></span>
                                     <?= htmlspecialchars($resultat->getDate()->format('d.m.Y')) ?>
                                 </div>
-                                <h3><?= htmlspecialchars($resultat->getNomAesthetic()) ?></h3>
+                                <h3><?= htmlspecialchars($resultat->getNomAestheticTraduit($langue)) ?></h3>
                                 <a href="../quiz/jouer.php?id=<?= htmlspecialchars($resultat->getIdQuiz()) ?>&recommencer=1" class="gel-btn sm ghost"><?= htmlspecialchars($textes['resultat_refaire']) ?></a>
                             </div>
                         </div>
