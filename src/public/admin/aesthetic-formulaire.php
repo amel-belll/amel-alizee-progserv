@@ -30,6 +30,8 @@ $modeModification = $idAesthetic > 0;
 $nom = '';
 $description = '';
 $image = '';
+$nomEn = '';
+$descriptionEn = '';
 
 $erreurs = [];
 $introuvable = false;
@@ -52,6 +54,8 @@ try {
             $nom = $aesthetic->getNom();
             $description = $aesthetic->getDescription() ?? '';
             $image = $aesthetic->getImage() ?? '';
+            $nomEn = $aesthetic->getNomEn() ?? '';
+            $descriptionEn = $aesthetic->getDescriptionEn() ?? '';
         }
     }
 
@@ -60,10 +64,14 @@ try {
         $nom = trim($_POST['nom']);
         $description = trim($_POST['description']);
         $image = trim($_POST['image']);
+        $nomEn = trim($_POST['nom_en']);
+        $descriptionEn = trim($_POST['description_en']);
 
         // Un champ facultatif vide est enregistré comme null
         $descriptionAEnregistrer = null;
         $imageAEnregistrer = null;
+        $nomEnAEnregistrer = null;
+        $descriptionEnAEnregistrer = null;
 
         if ($description !== '') {
             $descriptionAEnregistrer = $description;
@@ -73,14 +81,22 @@ try {
             $imageAEnregistrer = $image;
         }
 
+        if ($nomEn !== '') {
+            $nomEnAEnregistrer = $nomEn;
+        }
+
+        if ($descriptionEn !== '') {
+            $descriptionEnAEnregistrer = $descriptionEn;
+        }
+
         // Validation côté serveur
         $quizManager->validerAesthetic($nom);
 
         if ($modeModification) {
-            $quizManager->updateAesthetic($idAesthetic, $idQuiz, $nom, $descriptionAEnregistrer, $imageAEnregistrer);
+            $quizManager->updateAesthetic($idAesthetic, $idQuiz, $nom, $descriptionAEnregistrer, $imageAEnregistrer, $nomEnAEnregistrer, $descriptionEnAEnregistrer);
             header('Location: aesthetics.php?quiz=' . $idQuiz . '&succes=modifie');
         } else {
-            $quizManager->addAesthetic($idQuiz, $nom, $descriptionAEnregistrer, $imageAEnregistrer);
+            $quizManager->addAesthetic($idQuiz, $nom, $descriptionAEnregistrer, $imageAEnregistrer, $nomEnAEnregistrer, $descriptionEnAEnregistrer);
             header('Location: aesthetics.php?quiz=' . $idQuiz . '&succes=ajoute');
         }
 
@@ -150,8 +166,14 @@ if ($modeModification) {
                         <label for="nom"><?= htmlspecialchars($textes['champ_nom']) ?></label>
                         <input type="text" id="nom" name="nom" class="aero-input" value="<?= htmlspecialchars($nom) ?>" required minlength="2" maxlength="100">
 
+                        <label for="nom_en"><?= htmlspecialchars($textes['champ_nom_en']) ?></label>
+                        <input type="text" id="nom_en" name="nom_en" class="aero-input" value="<?= htmlspecialchars($nomEn) ?>" maxlength="100">
+
                         <label for="description"><?= htmlspecialchars($textes['champ_description']) ?></label>
                         <textarea id="description" name="description" class="aero-input" rows="4"><?= htmlspecialchars($description) ?></textarea>
+
+                        <label for="description_en"><?= htmlspecialchars($textes['champ_description_en']) ?></label>
+                        <textarea id="description_en" name="description_en" class="aero-input" rows="4"><?= htmlspecialchars($descriptionEn) ?></textarea>
 
                         <label for="image"><?= htmlspecialchars($textes['champ_image_aesthetic']) ?></label>
                         <input type="text" id="image" name="image" class="aero-input" value="<?= htmlspecialchars($image) ?>">
