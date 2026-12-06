@@ -7,6 +7,7 @@ require __DIR__ . '/../../utils/autoloader.php';
 require_once __DIR__ . '/../../utils/langue.php';
 
 use Utilisateurs\UtilisateursManager;
+use Mail\Courriel;
 
 $title = $textes['onglet_inscription'];
 
@@ -41,7 +42,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Tout est bon : on hache le mot de passe et on enregistre
         $motDePasseHache = password_hash($motDePasse, PASSWORD_DEFAULT);
-        $utilisateursManager->addUtilisateur($pseudo, $email, $motDePasseHache);
+        $token = $utilisateursManager->addUtilisateur($pseudo, $email, $motDePasseHache);
+
+        // Envoi de l'e-mail avec le lien de validation
+        $courriel = new Courriel();
+        $lien = $courriel->getUrlSite() . '/auth/valider.php?token=' . $token;
+
+        $corps = '<p>' . htmlspecialchars($textes['mail_bonjour']) . ' ' . htmlspecialchars($pseudo) . ',</p>'
+            . '<p>' . htmlspecialchars($textes['mail_validation_texte']) . '</p>'
+            . '<p><a href="' . htmlspecialchars($lien) . '">' . htmlspecialchars($textes['mail_validation_lien']) . '</a></p>';
+
+        $courriel->envoyer($email, $textes['mail_validation_sujet'], $corps);
 
         $succes = $textes['inscription_succes'];
 

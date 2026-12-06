@@ -49,6 +49,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception('erreur_connexion');
         }
 
+        // Le compte doit avoir été validé par e-mail
+        if (!$utilisateur->getEstValide()) {
+            throw new Exception('erreur_compte_non_valide');
+        }
+
         // Connexion réussie : on garde les infos dans la session
 
         $_SESSION['utilisateur_id'] = $utilisateur->getId();
