@@ -101,7 +101,7 @@ return [
     'erreur_mot_de_passe_longueur' => 'The password must be at least 8 characters long.',
     'erreur_pseudo_utilise' => 'This username is already taken.',
     'erreur_email_utilise' => 'This e-mail address is already in use.',
-    'inscription_succes' => 'Your account has been created! You can now log in.',
+    'inscription_succes' => 'Your account has been created! Click the link we sent you by e-mail to activate it.',
 
     'menu_administration' => 'Administration',
     // Take a quiz
@@ -312,4 +312,15 @@ return [
     'onglet_mes_musiques' => 'My music | Zoomy',
     'mes_musiques_vide' => 'You have no favourite music yet.',
     'mes_musiques_voir' => 'See the music',
+
+    'erreur_compte_non_valide' => 'Your account is not validated yet: click the link we sent you by e-mail.',
+    'mail_bonjour' => 'Hello',
+    'mail_validation_sujet' => 'Validate your Zoomy account',
+    'mail_validation_texte' => 'Welcome to Zoomy! Click the link below to activate your account.',
+    'mail_validation_lien' => 'Activate my account',
+    'onglet_validation' => 'Account validation | Zoomy',
+    'validation_titre' => 'Account validation',
+    'validation_succes' => 'Your account is validated! You can now log in.',
+    'validation_echec' => 'This validation link is invalid or has already been used.',
+    'validation_se_connecter' => 'Log in',
 ];

@@ -80,14 +80,22 @@ class UtilisateursManager {
     }
 
     // Ajoute un nouvel utilisateur (le mot de passe doit déjà être haché)
-    public function addUtilisateur(string $pseudo, string $email, string $motDePasseHache): void {
-        $sql = "INSERT INTO utilisateur (pseudo, email, mot_de_passe, date_creation) VALUES (:pseudo, :email, :mot_de_passe, NOW())";
+    // et retourne le jeton de validation à envoyer par e-mail
+    public function addUtilisateur(string $pseudo, string $email, string $motDePasseHache): string {
+        // Jeton secret et impossible à deviner : 32 octets aléatoires écrits en hexadécimal (64 caractères)
+        $token = bin2hex(random_bytes(32));
+
+        $sql = "INSERT INTO utilisateur (pseudo, email, mot_de_passe, token_validation, date_creation)
+                VALUES (:pseudo, :email, :mot_de_passe, :token, NOW())";
 
         $stmt = $this->database->getPdo()->prepare($sql);
         $stmt->bindValue(':pseudo', $pseudo);
         $stmt->bindValue(':email', $email);
         $stmt->bindValue(':mot_de_passe', $motDePasseHache);
+        $stmt->bindValue(':token', $token);
         $stmt->execute();
+
+        return $token;
     }
     // Récupère un utilisateur à partir de son e-mail (ou null s'il n'existe pas)
     public function getUtilisateurParEmail(string $email): ?Utilisateur {
@@ -232,5 +240,19 @@ class UtilisateursManager {
         $stmt = $pdo->prepare("DELETE FROM utilisateur WHERE id = :id");
         $stmt->bindValue(':id', $idUtilisateur);
         $stmt->execute();
+    }
+
+    // Valide le compte qui a ce jeton. Retourne true si un compte a été validé.
+    public function validerCompte(string $token): bool {
+        $sql = "UPDATE utilisateur
+                SET est_valide = TRUE, token_validation = NULL
+                WHERE token_validation = :token";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':token', $token);
+        $stmt->execute();
+
+        // rowCount() : nombre de lignes modifiées (0 si le jeton n'existe pas)
+        return $stmt->rowCount() > 0;
     }
 }
