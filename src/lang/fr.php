@@ -310,4 +310,9 @@ return [
     'validation_succes' => 'Ton compte est validé ! Tu peux maintenant te connecter.',
     'validation_echec' => 'Ce lien de validation n\'est pas valide ou a déjà été utilisé.',
     'validation_se_connecter' => 'Se connecter',
+
+    'onglet_403' => 'Accès interdit | Zoomy',
+    'erreur_403_titre' => 'Accès interdit',
+    'erreur_403_texte' => "Tu n'as pas le droit d'accéder à cette page : elle est réservée aux administrateur·ices.",
+    'erreur_403_retour' => "Retour à l'accueil",
 ];
