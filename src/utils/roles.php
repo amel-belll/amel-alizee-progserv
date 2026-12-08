@@ -9,13 +9,14 @@ function exigerConnexion(string $racine): void {
     }
 }
 
-// Redirige vers l'accueil si l'utilisateur n'est pas admin.
+//Redirige vers la page 403 si l'utilisateur n'est pas admin.
 function exigerAdmin(string $racine): void {
     // D'abord, il faut être connecté
     exigerConnexion($racine);
 
     if ($_SESSION['role'] !== 'admin') {
-        header('Location: ' . $racine . 'index.php');
+        // Connecté mais pas admin : page « accès interdit »
+        header('Location: ' . $racine . '403.php');
         exit;
     }
 }

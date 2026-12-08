@@ -323,4 +323,9 @@ return [
     'validation_succes' => 'Your account is validated! You can now log in.',
     'validation_echec' => 'This validation link is invalid or has already been used.',
     'validation_se_connecter' => 'Log in',
+
+    'onglet_403' => 'Access denied | Zoomy',
+    'erreur_403_titre' => 'Access denied',
+    'erreur_403_texte' => 'You are not allowed to access this page: it is reserved for administrators.',
+    'erreur_403_retour' => 'Back to home',
 ];
