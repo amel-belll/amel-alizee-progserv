@@ -124,7 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <button type="submit" class="gel-btn"><?= htmlspecialchars($textes['connexion_bouton']) ?></button>
                 </form>
-
+                <p><a href="mot-de-passe-oublie.php"><?= htmlspecialchars($textes['connexion_lien_oublie']) ?></a></p>
                 <p><?= htmlspecialchars($textes['connexion_pas_compte']) ?> <a href="inscription.php"><?= htmlspecialchars($textes['connexion_lien_inscription']) ?></a></p>
             </div>
         </section>

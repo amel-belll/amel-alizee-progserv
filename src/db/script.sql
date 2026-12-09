@@ -9,6 +9,7 @@ CREATE TABLE utilisateur (
     est_valide BOOLEAN NOT NULL DEFAULT FALSE,
     token_validation VARCHAR(100),
     token_reinitialisation VARCHAR(100),
+        date_expiration_token DATETIME,
     avatar VARCHAR(255),
     humeur VARCHAR(150),
     description TEXT,

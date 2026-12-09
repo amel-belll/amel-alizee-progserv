@@ -255,4 +255,67 @@ class UtilisateursManager {
         // rowCount() : nombre de lignes modifiées (0 si le jeton n'existe pas)
         return $stmt->rowCount() > 0;
     }
+
+    // Crée un jeton de réinitialisation valable 1 heure et retourne ce jeton (à envoyer par e-mail)
+    public function creerTokenReinitialisation(int $idUtilisateur): string {
+        // Même méthode que pour la validation : 64 caractères impossibles à deviner
+        $token = bin2hex(random_bytes(32));
+
+        // DATE_ADD(NOW(), INTERVAL 1 HOUR) : "maintenant + 1 heure", calculé par MariaDB
+        $sql = "UPDATE utilisateur
+                SET token_reinitialisation = :token,
+                    date_expiration_token = DATE_ADD(NOW(), INTERVAL 1 HOUR)
+                WHERE id = :id";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':token', $token);
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+
+        return $token;
+    }
+
+    // Cherche le compte qui a ce jeton, si le jeton n'a pas expiré (retourne null sinon)
+    public function getIdParTokenReinitialisation(string $token): ?int {
+        $sql = "SELECT id FROM utilisateur
+                WHERE token_reinitialisation = :token
+                AND date_expiration_token > NOW()";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':token', $token);
+        $stmt->execute();
+
+        $ligne = $stmt->fetch();
+
+        if ($ligne === false) {
+            return null;
+        }
+
+        return (int) $ligne['id'];
+    }
+
+    // Vérifie le nouveau mot de passe (lance une exception avec une clé de traduction)
+    public function validerNouveauMotDePasse(string $motDePasse, string $confirmation): void {
+        if (strlen($motDePasse) < 8) {
+            throw new Exception('erreur_mot_de_passe_longueur');
+        }
+
+        if ($motDePasse !== $confirmation) {
+            throw new Exception('erreur_mots_de_passe_differents');
+        }
+    }
+
+    // Enregistre le nouveau mot de passe (déjà haché) et supprime le jeton : le lien ne marche qu'une fois
+    public function reinitialiserMotDePasse(int $idUtilisateur, string $motDePasseHache): void {
+        $sql = "UPDATE utilisateur
+                SET mot_de_passe = :mot_de_passe,
+                    token_reinitialisation = NULL,
+                    date_expiration_token = NULL
+                WHERE id = :id";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':mot_de_passe', $motDePasseHache);
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+    }
 }
