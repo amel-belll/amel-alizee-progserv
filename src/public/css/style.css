@@ -1145,6 +1145,10 @@ a.carte:hover .carte-image img {
 	margin: 0;
 }
 
+/* Le menu déroulant (rôle) garde sa largeur normale dans la colonne Actions */
+.actions-admin .aero-input {
+	width: auto;
+}
 /* ---------- Accueil de l'administration ---------- */
 .admin-menu {
 	display: grid;
