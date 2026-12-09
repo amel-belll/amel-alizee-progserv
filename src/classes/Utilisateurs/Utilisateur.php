@@ -12,10 +12,11 @@ class Utilisateur {
     private ?string $humeur;
     private ?string $description;
     private ?string $avatar;
+    private ?\DateTime $dateCreation;
 
-    // Les 3 derniers paramètres ont une valeur par défaut (null) :
+    // Les 4 derniers paramètres ont une valeur par défaut (null) :
     // les endroits qui créent un Utilisateur sans eux continuent de fonctionner
-    public function __construct(int $id, string $pseudo, string $email, string $motDePasse, string $role, bool $estValide, ?string $humeur = null, ?string $description = null, ?string $avatar = null) {
+    public function __construct(int $id, string $pseudo, string $email, string $motDePasse, string $role, bool $estValide, ?string $humeur = null, ?string $description = null, ?string $avatar = null, ?\DateTime $dateCreation = null) {
         $this->id = $id;
         $this->pseudo = $pseudo;
         $this->email = $email;
@@ -25,6 +26,7 @@ class Utilisateur {
         $this->humeur = $humeur;
         $this->description = $description;
         $this->avatar = $avatar;
+        $this->dateCreation = $dateCreation;
     }
 
     public function getId(): int {
@@ -62,5 +64,10 @@ class Utilisateur {
     // Le fichier du Mii choisi (le premier Mii par défaut)
     public function getAvatar(): string {
         return $this->avatar ?? 'mi-1.png';
+    }
+
+    // La date d'inscription (null si elle n'a pas été chargée)
+    public function getDateCreation(): ?\DateTime {
+        return $this->dateCreation;
     }
 }
