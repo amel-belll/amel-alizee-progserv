@@ -38,36 +38,39 @@ class UtilisateursManager {
         return $ligne !== false;
     }
     // Vérifie les données de l'inscription.
-
     // Si une donnée est invalide, on lance une exception avec le nom de la clé de traduction.
-
-    public function validerInscription(string $pseudo, string $email, string $motDePasse): void {
-
+    public function validerInscription(string $pseudo, string $email, string $motDePasse, string $confirmation): void {
         if (strlen($pseudo) < 3 || strlen($pseudo) > 30) {
-
             throw new Exception('erreur_pseudo_longueur');
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
             throw new Exception('erreur_email_invalide');
         }
 
-        if (strlen($motDePasse) < 8) {
+        // La colonne email de la base est un VARCHAR(150)
+        if (strlen($email) > 150) {
+            throw new Exception('erreur_email_longueur');
+        }
 
+        if (strlen($motDePasse) < 8) {
             throw new Exception('erreur_mot_de_passe_longueur');
         }
 
-        if ($this->pseudoExiste($pseudo)) {
+        // Les deux mots de passe doivent être identiques
+        if ($motDePasse !== $confirmation) {
+            throw new Exception('erreur_mots_de_passe_differents');
+        }
 
+        if ($this->pseudoExiste($pseudo)) {
             throw new Exception('erreur_pseudo_utilise');
         }
 
         if ($this->emailExiste($email)) {
-
             throw new Exception('erreur_email_utilise');
         }
     }
+
     // Vérifie les données de la connexion
     public function validerConnexion(string $email, string $motDePasse): void {
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
