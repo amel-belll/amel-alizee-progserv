@@ -101,6 +101,8 @@ return [
     'erreur_mot_de_passe_longueur' => 'The password must be at least 8 characters long.',
     'erreur_pseudo_utilise' => 'This username is already taken.',
     'erreur_email_utilise' => 'This e-mail address is already in use.',
+    'erreur_email_longueur' => 'The e-mail address must not be longer than 150 characters.',
+    'champ_mot_de_passe_aide' => '8 characters minimum',
     'inscription_succes' => 'Your account has been created! Click the link we sent you by e-mail to activate it.',
 
     'menu_administration' => 'Administration',

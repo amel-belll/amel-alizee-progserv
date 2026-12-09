@@ -26,19 +26,18 @@ $pseudo = '';
 $email = '';
 
 // On traite le formulaire seulement s'il a été envoyé
-
-// On traite le formulaire seulement s'il a été envoyé
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Récupération des données du formulaire (trim enlève les espaces au début et à la fin)
     $pseudo = trim($_POST['pseudo']);
     $email = trim($_POST['email']);
     $motDePasse = $_POST['mot_de_passe'];
+    $confirmation = $_POST['confirmation'];
 
     try {
         $utilisateursManager = new UtilisateursManager();
 
         // Validation côté serveur : lance une exception si une donnée est invalide
-        $utilisateursManager->validerInscription($pseudo, $email, $motDePasse);
+        $utilisateursManager->validerInscription($pseudo, $email, $motDePasse, $confirmation);
 
         // Tout est bon : on hache le mot de passe et on enregistre
         $motDePasseHache = password_hash($motDePasse, PASSWORD_DEFAULT);
@@ -113,10 +112,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="text" id="pseudo" name="pseudo" class="aero-input" value="<?= htmlspecialchars($pseudo) ?>" required minlength="3" maxlength="30">
 
                     <label for="email"><?= htmlspecialchars($textes['champ_email']) ?></label>
-                    <input type="email" id="email" name="email" class="aero-input" value="<?= htmlspecialchars($email) ?>" required>
+                    <input type="email" id="email" name="email" class="aero-input" value="<?= htmlspecialchars($email) ?>" required maxlength="150" autocomplete="email">
 
                     <label for="mot_de_passe"><?= htmlspecialchars($textes['champ_mot_de_passe']) ?></label>
-                    <input type="password" id="mot_de_passe" name="mot_de_passe" class="aero-input" required minlength="8">
+                    <input type="password" id="mot_de_passe" name="mot_de_passe" class="aero-input" required minlength="8" autocomplete="new-password">
+                    <p class="texte-doux petit"><?= htmlspecialchars($textes['champ_mot_de_passe_aide']) ?></p>
+
+                    <label for="confirmation"><?= htmlspecialchars($textes['champ_confirmation_mot_de_passe']) ?></label>
+                    <input type="password" id="confirmation" name="confirmation" class="aero-input" required minlength="8" autocomplete="new-password">
 
                     <button type="submit" class="gel-btn green"><?= htmlspecialchars($textes['inscription_bouton']) ?></button>
                 </form>

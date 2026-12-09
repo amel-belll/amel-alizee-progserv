@@ -117,10 +117,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <form action="connexion.php" method="POST" class="formulaire">
                     <label for="email"><?= htmlspecialchars($textes['champ_email']) ?></label>
-                    <input type="email" id="email" name="email" class="aero-input" value="<?= htmlspecialchars($email) ?>" required>
+                    <input type="email" id="email" name="email" class="aero-input" value="<?= htmlspecialchars($email) ?>" required maxlength="150" autocomplete="email">
 
                     <label for="mot_de_passe"><?= htmlspecialchars($textes['champ_mot_de_passe']) ?></label>
-                    <input type="password" id="mot_de_passe" name="mot_de_passe" class="aero-input" required>
+                    <input type="password" id="mot_de_passe" name="mot_de_passe" class="aero-input" required autocomplete="current-password">
 
                     <button type="submit" class="gel-btn"><?= htmlspecialchars($textes['connexion_bouton']) ?></button>
                 </form>

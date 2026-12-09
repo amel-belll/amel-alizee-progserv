@@ -111,10 +111,11 @@ try {
                         <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
 
                         <label for="mot_de_passe"><?= htmlspecialchars($textes['champ_nouveau_mot_de_passe']) ?></label>
-                        <input type="password" id="mot_de_passe" name="mot_de_passe" class="aero-input" required minlength="8">
+                        <input type="password" id="mot_de_passe" name="mot_de_passe" class="aero-input" required minlength="8" autocomplete="new-password">
+                        <p class="texte-doux petit"><?= htmlspecialchars($textes['champ_mot_de_passe_aide']) ?></p>
 
                         <label for="confirmation"><?= htmlspecialchars($textes['champ_confirmation_mot_de_passe']) ?></label>
-                        <input type="password" id="confirmation" name="confirmation" class="aero-input" required minlength="8">
+                        <input type="password" id="confirmation" name="confirmation" class="aero-input" required minlength="8" autocomplete="new-password">
 
                         <button type="submit" class="gel-btn green"><?= htmlspecialchars($textes['reinit_bouton']) ?></button>
                     </form>
