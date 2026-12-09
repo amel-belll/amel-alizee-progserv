@@ -70,7 +70,6 @@ class Article {
         if ($langue === 'en' && $this->titreEn !== null && $this->titreEn !== '') {
             return $this->titreEn;
         }
-
         return $this->titre;
     }
 
