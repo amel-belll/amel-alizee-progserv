@@ -89,6 +89,8 @@ return [
     'erreur_mot_de_passe_longueur' => 'Le mot de passe doit contenir au moins 8 caractères.',
     'erreur_pseudo_utilise' => 'Ce pseudo est déjà utilisé.',
     'erreur_email_utilise' => 'Cette adresse e-mail est déjà utilisée.',
+    'erreur_email_longueur' => "L'adresse e-mail ne doit pas dépasser 150 caractères.",
+    'champ_mot_de_passe_aide' => '8 caractères minimum',
     'inscription_succes' => 'Ton compte a été créé ! Clique sur le lien reçu par e-mail pour l\'activer.',
 
     'menu_administration' => 'Administration',
