@@ -327,4 +327,17 @@ return [
     'mail_reinit_sujet' => 'Réinitialise ton mot de passe Zoomy',
     'mail_reinit_texte' => 'Tu as demandé à changer ton mot de passe. Clique sur le lien ci-dessous (valable 1 heure). Si ce n\'est pas toi, ignore simplement ce message.',
     'mail_reinit_lien' => 'Choisir un nouveau mot de passe',
+
+
+    'onglet_reinit' => 'Nouveau mot de passe | Zoomy',
+    'reinit_titre' => 'Nouveau mot de passe',
+    'reinit_h1' => 'Choisis un nouveau mot de passe',
+    'champ_nouveau_mot_de_passe' => 'Nouveau mot de passe',
+    'champ_confirmation_mot_de_passe' => 'Confirme le mot de passe',
+    'reinit_bouton' => 'Changer mon mot de passe',
+    'reinit_succes' => 'Ton mot de passe a été changé ! Tu peux maintenant te connecter.',
+    'reinit_lien_invalide' => 'Ce lien n\'est pas valide, a expiré ou a déjà été utilisé.',
+    'reinit_nouveau_lien' => 'Demander un nouveau lien',
+    'erreur_mots_de_passe_differents' => 'Les deux mots de passe ne sont pas identiques.',
+    'connexion_lien_oublie' => 'Mot de passe oublié ?',
 ];

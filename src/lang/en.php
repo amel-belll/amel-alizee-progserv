@@ -340,4 +340,17 @@ return [
     'mail_reinit_sujet' => 'Reset your Zoomy password',
     'mail_reinit_texte' => 'You asked to change your password. Click the link below (valid for 1 hour). If this wasn\'t you, just ignore this message.',
     'mail_reinit_lien' => 'Choose a new password',
+
+
+    'onglet_reinit' => 'New password | Zoomy',
+    'reinit_titre' => 'New password',
+    'reinit_h1' => 'Choose a new password',
+    'champ_nouveau_mot_de_passe' => 'New password',
+    'champ_confirmation_mot_de_passe' => 'Confirm the password',
+    'reinit_bouton' => 'Change my password',
+    'reinit_succes' => 'Your password has been changed! You can now log in.',
+    'reinit_lien_invalide' => 'This link is invalid, has expired or has already been used.',
+    'reinit_nouveau_lien' => 'Ask for a new link',
+    'erreur_mots_de_passe_differents' => 'The two passwords are not the same.',
+    'connexion_lien_oublie' => 'Forgot your password?',
 ];
