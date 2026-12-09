@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $corps = '<p>' . htmlspecialchars($textes['mail_bonjour']) . ' ' . htmlspecialchars($utilisateur->getPseudo()) . ',</p>'
                 . '<p>' . htmlspecialchars($textes['mail_reinit_texte']) . '</p>'
-                . '<p><a href="' . htmlspecialchars($lien) . '">' . htmlspecialchars($textes['mail_reinit_lien']) . '</a></p>';
+                . $courriel->bouton($lien, $textes['mail_reinit_lien']);
 
             $courriel->envoyer($email, $textes['mail_reinit_sujet'], $corps);
         }
