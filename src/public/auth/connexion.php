@@ -134,4 +134,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </body>
 
 </html>
-<input type="email" id="email" name="email" class="aero-input" value="<?= htmlspecialchars($email) ?>" required>
