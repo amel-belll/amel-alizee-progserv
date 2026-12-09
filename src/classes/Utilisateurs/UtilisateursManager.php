@@ -318,4 +318,62 @@ class UtilisateursManager {
         $stmt->bindValue(':id', $idUtilisateur);
         $stmt->execute();
     }
+
+    // Les rôles qu'on peut donner à un compte (liste blanche)
+    public function getRolesDisponibles(): array {
+        return ['membre', 'admin'];
+    }
+
+    // La liste de tous les utilisateurs (avec leur date d'inscription), triés par pseudo
+    public function getUtilisateurs(): array {
+        $sql = "SELECT * FROM utilisateur ORDER BY pseudo";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->execute();
+
+        $utilisateurs = [];
+
+        foreach ($stmt->fetchAll() as $ligne) {
+            $utilisateurs[] = new Utilisateur(
+                $ligne['id'],
+                $ligne['pseudo'],
+                $ligne['email'],
+                $ligne['mot_de_passe'],
+                $ligne['role'],
+                (bool) $ligne['est_valide'],
+                $ligne['humeur'],
+                $ligne['description'],
+                $ligne['avatar'],
+                new \DateTime($ligne['date_creation'])
+            );
+        }
+
+        return $utilisateurs;
+    }
+
+    // Vérifie un changement de rôle (lance une exception avec une clé de traduction)
+    // $idAdmin : l'id de l'admin connecté, qui ne peut pas changer son propre rôle
+    public function validerChangementRole(int $idUtilisateur, string $role, int $idAdmin): void {
+        if (!in_array($role, $this->getRolesDisponibles())) {
+            throw new Exception('erreur_role_invalide');
+        }
+
+        if ($idUtilisateur === $idAdmin) {
+            throw new Exception('erreur_role_propre');
+        }
+
+        if ($this->getUtilisateurParId($idUtilisateur) === null) {
+            throw new Exception('erreur_utilisateur_introuvable');
+        }
+    }
+
+    // Change le rôle d'un utilisateur
+    public function updateRole(int $idUtilisateur, string $role): void {
+        $sql = "UPDATE utilisateur SET role = :role WHERE id = :id";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':role', $role);
+        $stmt->bindValue(':id', $idUtilisateur);
+        $stmt->execute();
+    }
 }
