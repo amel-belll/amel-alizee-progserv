@@ -315,4 +315,16 @@ return [
     'erreur_403_titre' => 'Accès interdit',
     'erreur_403_texte' => "Tu n'as pas le droit d'accéder à cette page : elle est réservée aux administrateur·ices.",
     'erreur_403_retour' => "Retour à l'accueil",
+
+
+    'onglet_oublie' => 'Mot de passe oublié | Zoomy',
+    'oublie_titre' => 'Mot de passe oublié',
+    'oublie_h1' => 'Mot de passe oublié ?',
+    'oublie_explication' => 'Entre ton adresse e-mail : si un compte existe, tu recevras un lien pour choisir un nouveau mot de passe.',
+    'oublie_bouton' => 'Envoyer le lien',
+    'oublie_succes' => 'Si un compte existe avec cette adresse, un e-mail vient de t\'être envoyé. Le lien est valable 1 heure.',
+    'oublie_retour' => 'Retour à la connexion',
+    'mail_reinit_sujet' => 'Réinitialise ton mot de passe Zoomy',
+    'mail_reinit_texte' => 'Tu as demandé à changer ton mot de passe. Clique sur le lien ci-dessous (valable 1 heure). Si ce n\'est pas toi, ignore simplement ce message.',
+    'mail_reinit_lien' => 'Choisir un nouveau mot de passe',
 ];

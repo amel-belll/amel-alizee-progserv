@@ -328,4 +328,16 @@ return [
     'erreur_403_titre' => 'Access denied',
     'erreur_403_texte' => 'You are not allowed to access this page: it is reserved for administrators.',
     'erreur_403_retour' => 'Back to home',
+
+
+    'onglet_oublie' => 'Forgot password | Zoomy',
+    'oublie_titre' => 'Forgot password',
+    'oublie_h1' => 'Forgot your password?',
+    'oublie_explication' => 'Enter your e-mail address: if an account exists, you will receive a link to choose a new password.',
+    'oublie_bouton' => 'Send the link',
+    'oublie_succes' => 'If an account exists with this address, an e-mail has just been sent to you. The link is valid for 1 hour.',
+    'oublie_retour' => 'Back to log in',
+    'mail_reinit_sujet' => 'Reset your Zoomy password',
+    'mail_reinit_texte' => 'You asked to change your password. Click the link below (valid for 1 hour). If this wasn\'t you, just ignore this message.',
+    'mail_reinit_lien' => 'Choose a new password',
 ];
