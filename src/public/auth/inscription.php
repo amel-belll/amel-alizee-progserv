@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $corps = '<p>' . htmlspecialchars($textes['mail_bonjour']) . ' ' . htmlspecialchars($pseudo) . ',</p>'
             . '<p>' . htmlspecialchars($textes['mail_validation_texte']) . '</p>'
-            . '<p><a href="' . htmlspecialchars($lien) . '">' . htmlspecialchars($textes['mail_validation_lien']) . '</a></p>';
+            . $courriel->bouton($lien, $textes['mail_validation_lien']);
 
         $courriel->envoyer($email, $textes['mail_validation_sujet'], $corps);
 

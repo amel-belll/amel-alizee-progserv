@@ -108,8 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <form action="mot-de-passe-oublie.php" method="POST" class="formulaire">
                     <label for="email"><?= htmlspecialchars($textes['champ_email']) ?></label>
-                    <input type="email" id="email" name="email" class="aero-input" value="<?= htmlspecialchars($email) ?>" required>
-
+                    <input type="email" id="email" name="email" class="aero-input" value="<?= htmlspecialchars($email) ?>" required maxlength="150" autocomplete="email">
                     <button type="submit" class="gel-btn"><?= htmlspecialchars($textes['oublie_bouton']) ?></button>
                 </form>
 
