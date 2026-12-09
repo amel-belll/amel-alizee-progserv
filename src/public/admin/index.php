@@ -36,6 +36,7 @@ exigerAdmin($racine);
                     <a href="musiques.php" class="gel-btn"><?= htmlspecialchars($textes['admin_lien_musiques']) ?></a>
                     <a href="images.php" class="gel-btn"><?= htmlspecialchars($textes['admin_lien_images']) ?></a>
                     <a href="quiz.php" class="gel-btn"><?= htmlspecialchars($textes['admin_lien_quiz']) ?></a>
+                    <a href="utilisateurs.php" class="gel-btn"><?= htmlspecialchars($textes['admin_lien_utilisateurs']) ?></a>
                 </div>
             </div>
         </section>
