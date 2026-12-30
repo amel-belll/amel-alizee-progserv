@@ -174,19 +174,6 @@ main {
 	padding: 1.5rem;
 }
 
-/* Reflet brillant sur la moitié haute d'un élément */
-.gloss::before {
-	content: "";
-	position: absolute;
-	inset: 0 0 50% 0;
-	border-radius: inherit;
-	background: linear-gradient(
-		180deg,
-		rgba(255, 255, 255, 0.85),
-		rgba(255, 255, 255, 0.15)
-	);
-	pointer-events: none;
-}
 
 /* =========================================================
    3. Boutons « gel » (.gel-btn)
