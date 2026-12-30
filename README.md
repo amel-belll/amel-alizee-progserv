@@ -5,7 +5,7 @@ Frutiger Aero) avec des articles, des quiz de personnalité, des musiques du
 moment et une galerie d'images.
 
 > Projet réalisé dans le cadre du cours Programmation serveur 2 (ProgServ2) à la
-> HEIG-VD, année académique 2026-2027.
+> [HEIG-VD](https://heig-vd.ch), année académique 2026-2027.
 
 🌐 **Site en ligne : <https://progserv2.amelontour.ch>**
 
@@ -16,6 +16,7 @@ moment et une galerie d'images.
 - [Documentation du projet](#documentation-du-projet)
 - [Technologies utilisées](#technologies-utilisées)
 - [Structure du dépôt](#structure-du-dépôt)
+- [Fonctionnement de l'application](#fonctionnement-de-lapplication)
 - [Lancer le projet en local](#lancer-le-projet-en-local)
 - [Déployer le projet sur Infomaniak](#déployer-le-projet-sur-infomaniak)
 - [Organisation du travail](#organisation-du-travail)
@@ -24,32 +25,39 @@ moment et une galerie d'images.
 
 ## Présentation du projet
 
-Le site propose :
+Zoomy propose :
 
 - des **articles** classés par catégorie (Mode, Voyages, Design) ;
-- des **quiz de personnalité** dont le résultat révèle un « aesthetic » ;
-- une sélection de **musiques du moment** avec un lecteur intégré ;
+- un **quiz de personnalité** dont le résultat révèle un « aesthetic » des
+  années 2000 ;
+- une sélection de **musiques du moment** avec un lecteur YouTube intégré (et un
+  iPod cliquable sur la page d'accueil) ;
 - une **galerie d'images** d'inspiration.
 
-Les visiteur·euses peuvent consulter tous les contenus publics. Avec un compte,
-les membres peuvent passer les quiz, retrouver leurs résultats, mettre des
-musiques et des images en favoris et personnaliser leur profil. Les
-administrateur·ices gèrent l'ensemble des contenus.
+Il existe trois façons d'utiliser le site :
+
+| Rôle | Ce qu'il ou elle peut faire |
+| --- | --- |
+| Visiteur·euse | Consulter les articles, les musiques et la galerie, jouer au quiz, créer un compte |
+| Membre | Valider son compte par e-mail, se connecter, retrouver ses résultats de quiz, mettre des musiques et des images en favoris, personnaliser son profil (avatar Mii, humeur, description), réinitialiser son mot de passe oublié, supprimer son compte |
+| Administrateur·ice | Gérer les articles, le quiz (questions, réponses, aesthetics), les musiques, les images et le rôle des utilisateur·ices |
+
+Tout le site est disponible en **français** et en **anglais**.
 
 Le détail des fonctionnalités se trouve dans le
 [cahier des charges](./cahier-charges.md).
 
 ## Membres du groupe
 
-| Membre              | Rôles et contributions                                                                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Amel Bellal         | Base de données, déploiement sur Infomaniak, classe `Database` et autoloader, pages des articles, des quiz et d'accueil, relecture des PR |
-| Alizée de Landerset | Maquette Figma, page des musiques, galerie d'images, mise en page commune (en-tête, menu, pied de page), style CSS, relecture des PR      |
+| Membre | Rôles et contributions |
+| --- | --- |
+| Amel Bellal | Cahier des charges, Maquette Figma, diagrammes de la base de données, données de test, déploiement sur Infomaniak, liste et déroulement du quiz, résultats du quiz, page d'accueil, sécurité (requêtes préparées, `htmlspecialchars`, gestion des erreurs), inscription et connexion, administration des articles, du quiz, des aesthetics, des questions et des images, Mon espace et avatars Mii, favoris dans Mon espace et favoris des musiques, traduction des catégories, envoi d'e-mails avec PHPMailer et validation du compte par e-mail, page 403, relecture des PR |
+| Alizée de Landerset | Cahier des charges, diagrammes de la base de données, schéma de la base de données, classe `Database` et autoloader, page des musiques, pages des articles, galerie d'images, mise en page commune (en-tête, menu, pied de page, décor) et style Frutiger Aero, gestion multilingue (FR/EN), validation des formulaires, protection des pages selon le rôle, administration des musiques, traduction des articles et du quiz, favoris des images, mot de passe oublié, administration des utilisateurs, amélioration des formulaires, relecture des PR |
 
 ## Documentation du projet
 
 - [Cahier des charges](./cahier-charges.md)
-- Maquette Figma : (https://scuff-global-39594034.figma.site)
+- [Maquette Figma](https://scuff-global-39594034.figma.site)
 - Schéma de la base de données :
   - [Modèle conceptuel (MCD)](./docs/mcd.png)
   - [Modèle logique (MLD)](./docs/mld.png)
@@ -60,11 +68,13 @@ Le détail des fonctionnalités se trouve dans le
 ## Technologies utilisées
 
 - **PHP 8.5**, sans framework, en programmation orientée objet
-- **MariaDB** pour la base de données
+- **MariaDB** pour la base de données (avec PDO et des requêtes préparées)
 - **HTML et CSS** (style Frutiger Aero d'après la maquette)
+- **PHPMailer 7.0.0** pour l'envoi des e-mails (installé à la main, comme dans
+  le cours)
 - **Docker Compose** pour l'environnement de développement (Apache, MariaDB,
   phpMyAdmin et Mailpit), fourni par le template du cours
-- **Infomaniak** pour l'hébergement en production
+- **Infomaniak** pour l'hébergement en production et l'envoi des e-mails (SMTP)
 
 ## Structure du dépôt
 
@@ -73,39 +83,85 @@ Le détail des fonctionnalités se trouve dans le
 ├── docs/                          Diagrammes de la base de données (MCD, MLD, MPD)
 ├── src/
 │   ├── classes/                   Classes PHP (chargées automatiquement)
-│   │   ├── Database.php           Connexion à la base de données
+│   │   ├── Database.php           Connexion à la base de données (lit database.ini)
 │   │   ├── DatabaseInterface.php
 │   │   ├── Articles/              Article et ArticlesManager
-│   │   ├── Images/                Image et ImagesManager
-│   │   ├── Musiques/              Musique et MusiquesManager
-│   │   └── Quiz/                  Quiz et QuizManager
+│   │   ├── Images/                Image et ImagesManager (avec les favoris)
+│   │   ├── Musiques/              Musique et MusiquesManager (avec les favoris)
+│   │   ├── Quiz/                  Quiz, Question, Reponse, Aesthetic, ResultatQuiz et QuizManager
+│   │   ├── Utilisateurs/          Utilisateur et UtilisateursManager (comptes, profil, rôles, jetons)
+│   │   ├── Mail/                  Courriel : envoi et mise en forme des e-mails
+│   │   └── PHPMailer/             Bibliothèque PHPMailer
 │   ├── components/                Parties communes à toutes les pages
 │   │   ├── head.php               Balise <head> (titre, CSS)
-│   │   ├── header.php             En-tête et menu
+│   │   ├── header.php             En-tête, menu et choix de la langue
 │   │   ├── footer.php             Pied de page
 │   │   └── backdrop.php           Décor de fond Frutiger Aero
 │   ├── config/
-│   │   └── database.ini.example   Modèle du fichier de configuration
+│   │   ├── database.ini.example   Modèle de la configuration de la base de données
+│   │   └── mail.ini.example       Modèle de la configuration des e-mails
 │   ├── db/
 │   │   ├── script.sql             Création des tables
 │   │   └── donnees-test.sql       Données de test
+│   ├── lang/
+│   │   ├── fr.php                 Textes en français
+│   │   └── en.php                 Textes en anglais
 │   ├── public/                    Pages accessibles depuis le navigateur
 │   │   ├── index.php              Page d'accueil
+│   │   ├── 403.php                Page « Accès interdit »
 │   │   ├── articles/              Liste et détail des articles
-│   │   ├── galerie/               Galerie d'images
-│   │   ├── musiques/              Musiques du moment
-│   │   ├── quiz/                  Liste des quiz
+│   │   ├── quiz/                  Liste, déroulement et résultat du quiz
+│   │   ├── musiques/              Musiques du moment et favoris
+│   │   ├── galerie/               Galerie d'images et favoris
+│   │   ├── auth/                  Inscription, connexion, déconnexion, validation, mot de passe oublié
+│   │   ├── membre/                Mon espace, profil, mes résultats, mes images, mes musiques
+│   │   ├── admin/                 Administration (articles, quiz, aesthetics, questions, musiques, images, utilisateurs)
 │   │   ├── css/style.css          Style du site
-│   │   └── images/                Images du site
+│   │   └── images/                Images du site (avatars, articles, galerie, pochettes…)
 │   └── utils/
-│       └── autoloader.php         Chargement automatique des classes
+│       ├── autoloader.php         Chargement automatique des classes
+│       ├── langue.php             Choix de la langue (cookie) et chargement des textes
+│       └── roles.php              exigerConnexion() et exigerAdmin()
 ├── cahier-charges.md              Cahier des charges
 ├── compose.yaml                   Configuration Docker Compose
 └── README.md                      Ce fichier
 ```
 
 Seul le dossier `src/public` est accessible depuis le navigateur. Les autres
-dossiers (configuration, classes, composants, scripts SQL) ne sont pas publics.
+dossiers (configuration avec les mots de passe, classes, composants, scripts
+SQL) ne sont pas publics.
+
+## Fonctionnement de l'application
+
+Ce résumé permet de retrouver rapidement où se trouve chaque partie du code.
+
+- **Programmation orientée objet** : chaque type de contenu a une classe qui
+  représente une ligne de la base (par exemple `Article`) et un _Manager_ qui
+  contient les requêtes SQL (par exemple `ArticlesManager`). Les classes sont
+  rangées dans des namespaces et chargées automatiquement par
+  `utils/autoloader.php`.
+- **Base de données** : la classe `Database` lit `config/database.ini` et crée
+  la connexion PDO. Toutes les requêtes sont préparées (`prepare`, `bindValue`,
+  `execute`).
+- **Sécurité** : tout ce qui est affiché passe par `htmlspecialchars` (contre le
+  XSS). Les données reçues sont validées côté client (attributs HTML) et côté
+  serveur (méthodes `valider...` des Managers), et les identifiants reçus dans
+  l'adresse sont convertis en nombres avec `(int)`.
+- **Multilingue** : `utils/langue.php` choisit la langue (paramètre `?langue=`,
+  puis cookie) et charge `lang/fr.php` ou `lang/en.php` dans `$textes`. Les
+  contenus de la base (articles, quiz) ont des colonnes `_en`. Si la traduction
+  est vide, le français est affiché.
+- **Comptes et sessions** : les mots de passe sont hachés avec `password_hash`
+  et vérifiés avec `password_verify`. Après la connexion, `$_SESSION` contient
+  l'id, le pseudo et le rôle de la personne.
+- **Rôles** : `utils/roles.php` contient `exigerConnexion()` (sinon redirection
+  vers la connexion) et `exigerAdmin()` (sinon page `403.php`). Chaque page
+  protégée appelle l'une de ces fonctions en haut du fichier.
+- **E-mails** : la classe `Mail\Courriel` lit `config/mail.ini` et envoie les
+  e-mails avec PHPMailer par SMTP (Mailpit en local, Infomaniak en ligne). Elle
+  sert à la validation du compte et au mot de passe oublié. Les liens contiennent
+  un jeton secret aléatoire (`bin2hex(random_bytes(32))`), effacé après usage.
+  Celui du mot de passe oublié expire après une heure.
 
 ## Lancer le projet en local
 
@@ -121,14 +177,15 @@ dossiers (configuration, classes, composants, scripts SQL) ne sont pas publics.
    fichier) dans Visual Studio Code, puis accepter d'ouvrir le projet dans le
    conteneur de développement.
 
-2. Créer le fichier de configuration en copiant le modèle :
+2. Créer les deux fichiers de configuration en copiant les modèles :
 
    ```sh
    cp src/config/database.ini.example src/config/database.ini
+   cp src/config/mail.ini.example src/config/mail.ini
    ```
 
-   Les valeurs par défaut correspondent à la base de données Docker et n'ont pas
-   besoin d'être modifiées. Ce fichier est ignoré par Git.
+   Les valeurs par défaut correspondent à la base de données Docker et à Mailpit
+   et n'ont pas besoin d'être modifiées. Ces fichiers sont ignorés par Git.
 
 3. Démarrer les services Docker :
 
@@ -144,8 +201,14 @@ dossiers (configuration, classes, composants, scripts SQL) ne sont pas publics.
 
 5. Ouvrir le site sur <http://localhost:8080/src/public/>.
 
-Les e-mails envoyés par l'application en local peuvent être consultés avec
-Mailpit sur <http://localhost:8025>.
+6. Créer un compte depuis la page d'inscription. L'e-mail de validation arrive
+   dans **Mailpit** sur <http://localhost:8025>. Mailpit est un faux serveur
+   SMTP qui capture les e-mails sans les envoyer. Cliquer sur le lien pour
+   activer le compte.
+
+7. Pour avoir un compte administrateur, changer la colonne `role` du compte en
+   `admin` dans phpMyAdmin. Ensuite, les rôles peuvent être modifiés directement
+   depuis la page **Administration → Utilisateurs**.
 
 Pour arrêter les services :
 
@@ -154,6 +217,8 @@ docker compose down
 ```
 
 ## Déployer le projet sur Infomaniak
+
+### Première mise en ligne
 
 1. Dans le Manager Infomaniak, créer une base de données MariaDB et un
    utilisateur avec les droits de lecture, d'écriture et d'administration. Noter
@@ -166,39 +231,105 @@ docker compose down
    (onglet « Général » des paramètres avancés).
 4. Téléverser le dossier `src` dans le dossier du site avec un client SFTP (par
    exemple FileZilla) ou avec le FTP Web d'Infomaniak.
-5. Sur le serveur, modifier le fichier `src/config/database.ini` avec les
-   informations de connexion d'Infomaniak.
-6. Ouvrir l'adresse du site et vérifier que la page d'accueil s'affiche.
+5. Sur le serveur, créer `src/config/database.ini` avec les informations de
+   connexion d'Infomaniak.
+6. Créer une adresse e-mail chez Infomaniak, puis créer sur le serveur
+   `src/config/mail.ini` avec :
 
-> [!WARNING] Lors des mises à jour suivantes, ne pas renvoyer le fichier
-> `src/config/database.ini` local sur le serveur : il écraserait les
-> identifiants d'Infomaniak.
+   ```ini
+   host = "mail.infomaniak.com"
+   port = 465
+   authentication = true
+   username = "adresse@votre-domaine.ch"
+   password = "mot de passe de cette adresse"
+   from_email = "adresse@votre-domaine.ch"
+   from_name = "Zoomy"
+   site_url = "https://votre-site.ch"
+   ```
+
+   `from_email` doit être la même adresse que `username` : Infomaniak refuse
+   d'envoyer au nom d'une autre adresse.
+7. Ouvrir l'adresse du site, créer un compte et vérifier que l'e-mail de
+   validation arrive.
+
+### Mises à jour suivantes
+
+- Envoyer uniquement les dossiers modifiés (`classes/`, `components/`, `lang/`,
+  `utils/` et les dossiers de `public/`). Avec le FTP Web d'Infomaniak, si un
+  fichier existe déjà, il faut d'abord le supprimer sur le serveur.
+- Ne jamais renvoyer le dossier `src/config/` : il écraserait les identifiants
+  d'Infomaniak.
+- Ne pas supprimer `src/public/images/` sur le serveur : il contient les images
+  ajoutées en ligne.
+- Ne jamais réexécuter `script.sql` sur une base qui contient déjà des
+  données. Pour ajouter une colonne, utiliser `ALTER TABLE ... ADD COLUMN IF
+  NOT EXISTS ...`, qui ne supprime rien.
+
+> [!WARNING]
+>
+> Les fichiers `database.ini` et `mail.ini` contiennent des mots de passe. Ils
+> ne doivent jamais être envoyés sur GitHub (ils sont dans le `.gitignore`).
 
 ## Organisation du travail
 
 Le travail est organisé avec GitHub :
 
 - chaque tâche fait l'objet d'une **issue** ;
-- chaque issue est réalisée sur une **branche** dédiée ;
-- le travail est intégré à `main` par une **pull request**, relue, testée et
-  approuvée par l'autre membre du groupe ;
+- chaque issue est réalisée sur une **branche** dédiée, créée depuis `main` à
+  jour ;
+- le travail est intégré à `main` par une **pull request** qui ferme l'issue
+  (`Closes #...`) et explique comment tester ;
+- chaque pull request est relue, testée et approuvée par l'autre membre du
+  groupe avant d'être fusionnée ;
 - la branche `main` est protégée : une approbation est obligatoire avant toute
   fusion.
 
+Chaque semaine, l'avancement a été présenté au corps enseignant à l'aide des
+pull requests correspondantes.
+
 ## Utilisation de l'IA
 
-| Date         | Outil  | Utilisation                                                                                                                     | Pourquoi                                               |
-| ------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 14.10.2026   | Claude | Restructuration du README                                                                                                       | Présenter le projet et documenter son installation     |
-| Octobre 2026 | Claude | Aide aux classes et Managers (articles, musiques, quiz, images) et aux pages correspondantes, avec explications ligne par ligne | Suivre le modèle du cours et comprendre chaque requête |
-| Octobre 2026 | Claude | Conversion du style de la maquette Figma en CSS et création des composants communs (en-tête, menu, pied de page, décor)         | Reproduire fidèlement la maquette                      |
-| Octobre 2026 | Claude | Aide à la page d'accueil et retouche de l'image du baladeur                                                                     | Mettre en page l'accueil comme sur la maquette         |
-| 28.10.2026   | Claude | Mise à jour du README (structure, rôles, utilisation de l'IA)                                                                   | Garder la documentation à jour                         |
+| Date | Outil | Utilisation | Pourquoi |
+| --- | --- | --- | --- |
+| Octobre 2026 | Claude | Génération du fichier de données de test, aide à la configuration et au déploiement sur Infomaniak | Tester la base avant de coder en PHP et suivre pas à pas les étapes du cours |
+| Novembre 2026 | Claude | Aide à la protection des pages (sessions, rôles) | Comprendre et appliquer le chapitre 08 du cours |
+| Novembre 2026 | Claude | Rédaction des données du quiz (questions, réponses et aesthetics), détourage et retouche des avatars Mii du profil | Avoir un vrai quiz jouable et des avatars au style de la maquette |
+| Novembre 2026 | Claude | Traduction en anglais du contenu des articles et du quiz | Avoir un contenu bilingue |
+| Décembre 2026 | Claude | Aide à l'envoi d'e-mails avec PHPMailer (validation du compte, mise en forme) et à la page 403 | Appliquer les chapitres 08 et 10 du cours |
+| Tout le projet | Claude | Aide à Git et GitHub, au déploiement par FTP, à la préparation des présentations et à la documentation (README, cahier des charges final) | Respecter le workflow et savoir expliquer notre travail |
 
 Le code généré ou proposé par l'IA a été relu, compris et testé par l'équipe
 avant d'être intégré au projet.
 
 ## Conclusion
 
-_À compléter en fin de projet : bilan, difficultés rencontrées et solutions
-apportées._
+Zoomy est en ligne et propose toutes les fonctionnalités principales prévues dans
+le cahier des charges : articles, quiz, musiques, galerie, comptes avec
+validation par e-mail, espace membre, favoris, administration complète et site
+bilingue français-anglais.
+
+### Difficultés rencontrées et solutions
+
+- **Conflits Git** : en travaillant à deux sur les mêmes fichiers (en-tête,
+  traductions), nous avons eu des conflits lors des fusions. Nous avons appris à
+  les résoudre en gardant les deux versions, puis à toujours créer nos branches
+  depuis `main` à jour. Quand un commit a été fait sur `main` par erreur, nous
+  l'avons déplacé sur une branche.
+- **Base de données locale et base en ligne** : les deux bases sont séparées.
+  Une fois le vrai contenu ajouté en ligne, nous ne pouvions plus recréer la
+  base. Nous avons utilisé `ALTER TABLE` pour ajouter des colonnes (traductions,
+  date d'expiration du jeton) sans rien effacer.
+- **Mise en ligne par FTP** : le FTP Web d'Infomaniak refuse de remplacer un
+  fichier existant. Nous supprimons d'abord le fichier sur le serveur, en
+  faisant attention à ne jamais toucher au dossier `config/`.
+- **Différences entre macOS et le serveur** : un nom d'image avec des
+  majuscules fonctionnait sur Mac mais pas en ligne. Nous avons renommé les
+  fichiers en minuscules.
+- **Envoi d'e-mails** : en local, les e-mails n'arrivent que dans Mailpit. Il a
+  fallu configurer le serveur SMTP d'Infomaniak dans un `mail.ini` séparé pour
+  recevoir les vrais e-mails.
+- **Envoi d'images** : le cours ne traite pas l'envoi de fichiers. Les images
+  sont donc envoyées par FTP, et l'administration enregistre seulement leur nom
+  de fichier.
+
+### Bilan
