@@ -333,3 +333,21 @@ bilingue français-anglais.
   de fichier.
 
 ### Bilan
+
+#### Alizée
+
+**Ce que ce projet m'a apporté**
+
+Le plus grand apport de ce projet, c'est de m'avoir familiarisée avec l'environnement de GitHub. C'était un objectif que je voulais vraiment atteindre : j'ai appris à bien écrire des issues, à travailler une issue à la fois dans sa propre branche, à ouvrir des pull requests et à faire relire mon travail avant de l'intégrer. J'ai pris l'habitude de travailler proprement, et je me sens beaucoup plus à l'aise avec cette façon de collaborer.
+
+**Ma motivation**
+
+Je ne suis pas une personne qui aime le code, et ce n'est pas une de mes matières préférées. Mais travailler sur un projet qui nous ressemble nous a donné beaucoup plus envie de nous y mettre. C'était gratifiant de voir le site avancer de semaine en semaine et ressembler de plus en plus à ce que nous avions imaginé.
+
+**Les difficultés**
+
+Au début, comme je n'étais pas encore familiarisée avec GitHub, j'ai eu quelques soucis avec les issues, et il m'est arrivé de tomber sur des conflits de code. Mais cela s'est réglé très vite : une fois que j'ai compris comment ça fonctionnait, je n'ai plus eu de vraies difficultés.
+
+**En conclusion**
+
+J'ai beaucoup aimé travailler sur ce projet, ce qui m'a un peu surprise vu que ce n'est pas ma matière favorite.
