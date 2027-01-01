@@ -351,3 +351,26 @@ Au début, comme je n'étais pas encore familiarisée avec GitHub, j'ai eu quelq
 **En conclusion**
 
 J'ai beaucoup aimé travailler sur ce projet, ce qui m'a un peu surprise vu que ce n'est pas ma matière favorite.
+
+#### Amel
+
+**Ce que ce projet m'a apporté**
+Ce que j'ai le plus aimé, c'est de comprendre comment toutes les parties s'imbriquent pour fonctionner ensemble. En cours, on voit surtout les notions une par une. Dans ce projet, tout a pris sens en même temps : une requête SQL dans un Manager, une page qui l'utilise, la session qui garde la personne connectée et les rôles qui protègent les pages. J'ai conçu la base de données, je l'ai déployée sur Infomaniak, puis j'ai développé une grande partie des fonctionnalités : les articles, le quiz, l'administration, l'espace membre et l'envoi d'e-mails.
+
+Penser toute l'architecture m'a aussi demandé beaucoup de réflexion : comment former la base de données avec le MCD et le MLD, ou comment organiser le quiz entre les questions, les réponses, les aesthetics et les résultats. Il fallait tout prévoir avant de commencer à coder.
+
+**Git et le travail à deux**
+Je me suis beaucoup familiarisée avec Git et GitHub. J'ai pris l'habitude de créer une branche par issue à partir de `main` à jour, de faire des commits clairs et d'ouvrir une pull request qui explique comment tester. Travailler à deux m'a appris à me répartir les tâches, à relire et tester le travail de l'autre avant de l'approuver, et à résoudre les conflits quand nous modifiions les mêmes fichiers. C'est une façon de travailler que je pourrai réutiliser dans d'autres projets.
+
+**Ma motivation**
+Faire un site sur un sujet qui nous attirait toutes les deux nous a beaucoup aidées. Nous étions vraiment motivées, et ce n'était pas du tout une corvée : c'était un plaisir de penser au style, aux améliorations et aux petits détails qui rendaient le site plus vivant.
+
+**Les difficultés**
+La première difficulté a été de gérer deux environnements séparés : la base locale et la base en ligne. Une fois le vrai contenu ajouté en ligne, je ne pouvais plus recréer la base, et j'ai dû apprendre à la modifier avec `ALTER TABLE` sans rien effacer.
+
+Du côté de Git, gérer les conflits n'a pas toujours été simple : quand nous modifiions toutes les deux les mêmes fichiers, comme l'en-tête ou les traductions, il fallait comprendre quelle version garder sans rien perdre.
+
+Enfin, le projet a beaucoup grandi : plusieurs dizaines de pages, de classes et de fichiers de traduction, avec beaucoup de noms à retenir. Vers la fin, il devenait difficile de s'y retrouver. Nous avons pu nous appuyer sur une structure de dossiers claire (une classe et un Manager par type de contenu, un dossier par partie du site) et sur des noms cohérents. Avec le recul, j'aurais fixé ces règles de nommage encore plus tôt.
+
+**En conclusion**
+Je suis fière de voir Zoomy en ligne, avec des comptes, des e-mails qui arrivent vraiment et un site entièrement en français et en anglais. Ce projet m'a donné confiance en ma capacité à construire une application complète et à la faire évoluer proprement en équipe.
